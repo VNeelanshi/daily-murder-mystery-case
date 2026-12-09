@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from .generate import build_case, seed_for_date
+from .llm import LLMClient
 from .settings import Setting
 
 
@@ -18,7 +19,11 @@ def _write_json(path: Path, model: BaseModel | dict) -> None:
 
 
 def publish_days(
-    start: date, days: int, out_dir: Path, settings: Sequence[Setting]
+    start: date,
+    days: int,
+    out_dir: Path,
+    settings: Sequence[Setting],
+    llm: LLMClient | None = None,
 ) -> list[date]:
     """Write case + solution files for dates in [start, start+days) that do not exist yet,
     then rebuild index.json. Returns the dates written."""

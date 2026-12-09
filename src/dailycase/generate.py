@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 
 from .clues import Carries, Clue, enumerate_true_clues
 from .difficulty import difficulty_for
+from .llm import LLMClient
 from .schema import (
     N_ITEMS,
     N_ROOMS,
@@ -178,7 +179,10 @@ def _subjects(clue: Clue) -> set[str]:
 
 
 def build_case(
-    seed: int, case_date: date, settings: Sequence[Setting]
+    seed: int,
+    case_date: date,
+    settings: Sequence[Setting],
+    llm: LLMClient | None = None,
 ) -> tuple[CaseFile, Solution]:
     formal = generate_formal(seed)
     sc = formal.scenario
@@ -294,7 +298,7 @@ def build_case(
     return case, solution
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None, *, llm_override: LLMClient | None = None) -> int:
     from .publish import publish_days  # local import: publish depends on this module
 
     parser = argparse.ArgumentParser(description="Generate missing daily case files.")
