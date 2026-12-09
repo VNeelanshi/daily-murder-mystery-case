@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Case: a new murder mystery every day</title>
+  <meta name="description" content="A new cozy murder mystery every day. Every case has exactly one answer, proven by a logic solver, not guessed by an AI.">
+  <meta name="theme-color" content="#f5c518">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%AF%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the case</a>
+
+  <div class="tape-wrap" aria-hidden="true"><div class="tape"><div class="tape-track" id="tapeTrack"></div></div></div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">Daily Case <small id="caseNo"></small></div>
+      <div class="chips">
+        <span class="chip" id="streakChip" title="Win streak">&#128293; <span id="streak">0</span></span>
+        <span class="chip" id="timerChip" title="Time on this case">&#9201;&#65039; <span id="timer">0:00</span></span>
+        <button class="chip chip-btn" id="helpBtn" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <main id="main" data-tab="evidence">
+      <section class="hero" id="hero" aria-live="polite"></section>
+
+      <div class="tabs" role="tablist" aria-label="Case view">
+        <button role="tab" id="tabEvidence" aria-selected="true" aria-controls="evidencePanel" data-action="tab" data-tab="evidence">Evidence</button>
+        <button role="tab" id="tabNotes" aria-selected="false" aria-controls="notesPanel" data-action="tab" data-tab="notes">My notes</button>
+      </div>
+
+      <div class="cols">
+        <section class="panel evidence-panel" id="evidencePanel" aria-labelledby="evTitle">
+          <h2 id="evTitle">What everyone told Mrs. Hale</h2>
+          <div id="banner"></div>
+          <p class="hint">Tap a card to cross it off once you have used it.</p>
+          <div class="tags" id="tags"></div>
+        </section>
+
+        <section class="panel notes-panel" id="notesPanel" aria-labelledby="notesTitle">
+          <h2 id="notesTitle">My notes</h2>
+          <p class="hint">Only you see these. Tap a square to cycle: blank, ruled out, confirmed.</p>
+          <h3>Who carried what</h3>
+          <div id="itemsGrid"></div>
+          <div class="legend" id="itemsLegend"></div>
+          <h3>Where was everyone</h3>
+          <p class="hint">Tap a square to pick a room.</p>
+          <div id="whereGrid"></div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        Every case is generated from a seed and checked by a logic solver, so there is always exactly one culprit.
+      </footer>
+    </main>
+  </div>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="left" id="barLeft"></div>
+      <button class="btn danger" id="accuseBtn" data-action="open-accuse">Accuse someone</button>
+    </div>
+  </div>
+
+  <dialog id="howDlg" aria-labelledby="howTitle">
+    <div class="dlg">
+      <h2 id="howTitle">How to play</h2>
+      <ol>
+        <li>Read the evidence. Everyone is telling the truth.</li>
+        <li>Use the notes to track who carried what, and who was where.</li>
+        <li>The culprit carried the weapon and was in the crime room at the crime hour. Only one guest fits.</li>
+        <li>You get three accusations. A wrong one tells you which clues rule that person out.</li>
+      </ol>
+      <div class="row-end"><button class="btn primary" data-action="close" data-target="howDlg">Start the case</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="accuseDlg" class="sheet" aria-labelledby="accuseTitle">
+    <div class="dlg">
+      <h2 id="accuseTitle">Who carried it?</h2>
+      <div class="picks" id="picks"></div>
+      <div class="row-end">
+        <button class="btn quiet" data-action="close" data-target="accuseDlg">Not yet</button>
+        <button class="btn danger" id="confirmBtn" data-action="confirm-accuse" disabled>Choose a suspect</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="roomDlg" class="sheet" aria-labelledby="roomTitle">
+    <div class="dlg">
+      <h2 id="roomTitle">Which room?</h2>
+      <div class="rooms" id="rooms"></div>
+      <div class="row-end">
+        <button class="btn quiet" data-action="clear-room">Clear this square</button>
+        <button class="btn quiet" data-action="close" data-target="roomDlg">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="resultDlg" aria-labelledby="resultStamp">
+    <div class="dlg" id="resultBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="cases/demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

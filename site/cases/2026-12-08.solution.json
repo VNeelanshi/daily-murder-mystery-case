@@ -1,0 +1,37 @@
+{
+  "culprit": "s6",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c9",
+      "c10"
+    ],
+    "s2": [
+      "c3",
+      "c6",
+      "c10"
+    ],
+    "s3": [
+      "c10"
+    ],
+    "s4": [
+      "c5"
+    ],
+    "s5": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c9",
+      "c10"
+    ]
+  },
+  "reveal": "Gideon Marsh carried the candlestick into the Library at 9 PM. Everyone else’s evening put them in a different room, or holding something else."
+}
