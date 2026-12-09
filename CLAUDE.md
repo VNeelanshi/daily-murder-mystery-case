@@ -47,7 +47,8 @@ playtest/        results.csv
 
 ## Commands (keep these working; add to the Makefile as milestones land)
 - `make install`: set up the environment
-- `make test`: lint plus full test suite (offline)
+- `make test`: lint plus the fast test suite, offline (excludes tests marked `slow`)
+- `make test-slow`: the `slow` tests only, such as the 1,000-seed entailment sweep (run in CI and `make eval`)
 - `make gen DAYS=30`: generate missing case files for the next N days
 - `make serve`: serve `site/` locally
 - `make eval`: produce `metrics.json` and update the README metrics table
