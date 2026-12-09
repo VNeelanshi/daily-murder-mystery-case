@@ -1,0 +1,42 @@
+{
+  "theme": "bakery",
+  "places": ["Marigold Lane Bakery", "Honeycomb Corner Bakery", "Golden Crumb Bakery"],
+  "rooms": [
+    {"name": "Front Counter", "icon": "🧁"},
+    {"name": "Proving Room", "icon": "🍞"},
+    {"name": "Cold Store", "icon": "🧊"},
+    {"name": "Flour Loft", "icon": "🌾"},
+    {"name": "Back Office", "icon": "🗂️"},
+    {"name": "Cafe Corner", "icon": "☕"},
+    {"name": "Loading Dock", "icon": "🚚"},
+    {"name": "Pastry Station", "icon": "🥐"}
+  ],
+  "items": [
+    {"name": "Rolling Pin", "icon": "🪵"},
+    {"name": "Bread Knife", "icon": "🔪"},
+    {"name": "Whisk", "icon": "🥄"},
+    {"name": "Dough Hook", "icon": "🪝"},
+    {"name": "Piping Bag", "icon": "🎂"},
+    {"name": "Cake Slicer", "icon": "🍰"},
+    {"name": "Oven Peel", "icon": "🍕"},
+    {"name": "Marzipan Mallet", "icon": "🔨"}
+  ],
+  "time_sets": [["5 AM", "6 AM", "7 AM"], ["4 AM", "5 AM", "6 AM"], ["6 AM", "7 AM", "8 AM"]],
+  "suspects": [
+    {"name": "Clementine Ashby", "short": "Clementine"},
+    {"name": "Hugo Lindqvist", "short": "Hugo"},
+    {"name": "Rosalind Pike", "short": "Rosalind"},
+    {"name": "Felix Marchetti", "short": "Felix"},
+    {"name": "Nadia Corbin", "short": "Nadia"},
+    {"name": "Oswin Tully", "short": "Oswin"},
+    {"name": "Juniper Bloom", "short": "Juniper"},
+    {"name": "Matilda Hargrove", "short": "Matilda"}
+  ],
+  "victims": ["Master Baker Gaspard Lorne", "Madame Ottoline Fry"],
+  "npcs": ["Mrs. Tilbury, the delivery driver", "Mr. Bascombe, the first customer of the day"],
+  "intro_templates": [
+    "The ovens at {place} were warming up when {victim} was found in the {room} at {time}. Six staff had been darting about before dawn, each carrying something different. {npc} listened to everyone. Somebody was holding the {item} in the {room} at {time}. Work out who.",
+    "Flour was in the air at {place} when the shout came at {time}: {victim} had been found in the {room}. Each of the six bakers had a story and a different tool in hand. {npc} jotted it all down. Whoever held the {item} was in the {room} at {time}. Work out who."
+  ],
+  "reveal_template": "{culprit} carried the {item} into the {room} at {time}. Everyone else’s morning put them in a different room, or holding something else."
+}

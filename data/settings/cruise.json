@@ -1,0 +1,43 @@
+{
+  "theme": "cruise",
+  "places": ["Seabright Aurora", "Cormorant Star", "Halcyon Drift"],
+  "rooms": [
+    {"name": "Bridge", "icon": "🧭"},
+    {"name": "Galley", "icon": "🍲"},
+    {"name": "Promenade Deck", "icon": "🌊"},
+    {"name": "Engine Room", "icon": "⚙️"},
+    {"name": "Cargo Hold", "icon": "📦"},
+    {"name": "Captain's Lounge", "icon": "🥂"},
+    {"name": "Cabin Corridor", "icon": "🚪"},
+    {"name": "Observation Deck", "icon": "🔭"},
+    {"name": "Casino", "icon": "🎰"}
+  ],
+  "items": [
+    {"name": "Flare Gun", "icon": "🎆"},
+    {"name": "Boat Hook", "icon": "⚓"},
+    {"name": "Brass Telescope", "icon": "🔭"},
+    {"name": "Anchor Chain", "icon": "⛓️"},
+    {"name": "Signal Lamp", "icon": "🔦"},
+    {"name": "Cargo Hook", "icon": "🪝"},
+    {"name": "Deck Mallet", "icon": "🔨"},
+    {"name": "Life Ring", "icon": "🛟"}
+  ],
+  "time_sets": [["8 PM", "9 PM", "10 PM"], ["7 PM", "8 PM", "9 PM"], ["9 PM", "10 PM", "11 PM"]],
+  "suspects": [
+    {"name": "Seraphina Dole", "short": "Seraphina"},
+    {"name": "Anselm Rudd", "short": "Anselm"},
+    {"name": "Calla Brightwater", "short": "Calla"},
+    {"name": "Rupert Nash", "short": "Rupert"},
+    {"name": "Imogen Vale", "short": "Imogen"},
+    {"name": "Ferris Holloway", "short": "Ferris"},
+    {"name": "Beatrix Coyle", "short": "Beatrix"},
+    {"name": "Lysander Pryce", "short": "Lysander"}
+  ],
+  "victims": ["Commodore Brandeis", "Captain Orrin Pell"],
+  "npcs": ["Purser Odell, at the front desk", "Steward Mabry, who ran the evening service"],
+  "intro_templates": [
+    "A hush fell over the {place} at {time}, when {victim} was discovered in the {room}. Six passengers had been moving about the ship, each carrying something different. {npc} noted down what everyone told them. Somebody was holding the {item} in the {room} at {time}. Work out who.",
+    "The {place} was sailing smoothly until {time}, when word spread that {victim} had been found in the {room}. The passengers each had a tale and a different object in hand. {npc} kept the record. Whoever held the {item} was in the {room} at {time}. Work out who."
+  ],
+  "reveal_template": "{culprit} carried the {item} into the {room} at {time}. Everyone else’s evening put them in a different room, or holding something else."
+}

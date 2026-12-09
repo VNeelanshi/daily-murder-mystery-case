@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 N_SUSPECTS = 6
@@ -68,3 +70,104 @@ class Scenario(BaseModel):
     @property
     def culprit(self) -> str:
         return self.world.carrier_of(self.crime.item)
+
+
+# --- Case file (SPEC section 6): the contract the finished UI reads --------------------------
+
+
+class _Out(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class DifficultyOut(_Out):
+    tier: Literal["easy", "medium", "hard"]
+    score: int
+    method: Literal["provisional", "propagation"]
+
+
+class SettingOut(_Out):
+    theme: str
+    title: str
+
+
+class SuspectOut(_Out):
+    id: str
+    name: str
+    short: str
+    initials: str
+    hue: int
+
+
+class RoomOut(_Out):
+    id: str
+    name: str
+    icon: str
+
+
+class TimeOut(_Out):
+    id: str
+    label: str
+
+
+class ItemOut(_Out):
+    id: str
+    name: str
+    icon: str
+
+
+class EntitiesOut(_Out):
+    suspects: list[SuspectOut]
+    rooms: list[RoomOut]
+    times: list[TimeOut]
+    items: list[ItemOut]
+
+
+class CrimeOut(_Out):
+    room: str
+    time: str
+    item: str
+    victim: str
+
+
+class StoryOut(_Out):
+    title: str
+    intro: str
+
+
+class ClueOut(_Out):
+    id: str
+    role: Literal["core", "herring"]
+    type: str
+    args: dict[str, str | int]
+    speaker: str
+    speaker_name: str
+    text: str
+
+
+class MetaOut(_Out):
+    story_source: Literal["llm", "template"]
+    story_attempts: int
+    model: str | None
+    generated_at: str
+
+
+class CaseFile(_Out):
+    id: str
+    number: int
+    seed: int
+    difficulty: DifficultyOut
+    setting: SettingOut
+    entities: EntitiesOut
+    crime: CrimeOut
+    rules: list[str]
+    story: StoryOut
+    clues: list[ClueOut]
+    answer_salt: str
+    answer_hash: str
+    meta: MetaOut
+
+
+class Solution(_Out):
+    culprit: str
+    eliminations: dict[str, list[str]]
+    reveal: str

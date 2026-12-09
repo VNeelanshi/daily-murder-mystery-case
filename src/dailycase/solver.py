@@ -94,3 +94,12 @@ def satisfiable_with_world(
             ctx.model.add(ctx.in_room(s, t, world.room_of(s, t)) == 1)
         ctx.model.add(ctx.carry(s, world.carries[s]) == 1)
     return _solve(ctx.model) is not None
+
+
+def suspect_possible(
+    entities: Entities, crime: Crime, clues: Sequence[Clue], suspect: str
+) -> bool:
+    """Can `suspect` carry the crime item in some world consistent with R1-R3 + clues?"""
+    ctx = _build(entities, crime, clues)
+    ctx.model.add(ctx.carry(suspect, crime.item) == 1)
+    return _solve(ctx.model) is not None

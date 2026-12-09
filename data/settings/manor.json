@@ -1,0 +1,43 @@
+{
+  "theme": "manor",
+  "places": ["Wrenfield Manor", "Thistlewick Hall", "Ashgrove House"],
+  "rooms": [
+    {"name": "Library", "icon": "📚"},
+    {"name": "Conservatory", "icon": "🌿"},
+    {"name": "Kitchen", "icon": "🍳"},
+    {"name": "Cellar", "icon": "🍷"},
+    {"name": "Study", "icon": "🖋️"},
+    {"name": "Ballroom", "icon": "💃"},
+    {"name": "Billiard Room", "icon": "🎱"},
+    {"name": "Pantry", "icon": "🥫"}
+  ],
+  "items": [
+    {"name": "Candlestick", "icon": "🕯️"},
+    {"name": "Rope", "icon": "🪢"},
+    {"name": "Dagger", "icon": "🗡️"},
+    {"name": "Wrench", "icon": "🔧"},
+    {"name": "Poison Vial", "icon": "🧪"},
+    {"name": "Fire Poker", "icon": "🔥"},
+    {"name": "Letter Opener", "icon": "✉️"},
+    {"name": "Lead Pipe", "icon": "🔩"}
+  ],
+  "time_sets": [["8 PM", "9 PM", "10 PM"], ["7 PM", "8 PM", "9 PM"], ["9 PM", "10 PM", "11 PM"]],
+  "suspects": [
+    {"name": "Odette Vance", "short": "Odette"},
+    {"name": "Barnaby Quill", "short": "Barnaby"},
+    {"name": "Marisol Kade", "short": "Marisol"},
+    {"name": "Cornelius Fenn", "short": "Cornelius"},
+    {"name": "Priya Thornwood", "short": "Priya"},
+    {"name": "Gideon Marsh", "short": "Gideon"},
+    {"name": "Isolde Crane", "short": "Isolde"},
+    {"name": "Tobias Sloe", "short": "Tobias"},
+    {"name": "Winifred Ludlow", "short": "Winifred"}
+  ],
+  "victims": ["Lord Ashworth", "Lady Pemberlow", "Sir Hollis Dunmore"],
+  "npcs": ["Mrs. Hale, the housekeeper", "Mr. Pettigrew, the butler"],
+  "intro_templates": [
+    "{victim}'s evening at {place} ended abruptly at {time}, when the lights flickered and a commotion rose from the {room}. Six guests were in the house, each carrying something different. {npc} wrote down what everyone said. Somebody was holding the {item} in the {room} at {time}. Work out who.",
+    "It was meant to be a quiet night at {place}, until {victim} was found in the {room} at {time}. The guests all had stories, and each had been carrying a different object. {npc} kept careful notes. Whoever held the {item} was in the {room} at {time}. Work out who."
+  ],
+  "reveal_template": "{culprit} carried the {item} into the {room} at {time}. Everyone else’s evening put them in a different room, or holding something else."
+}

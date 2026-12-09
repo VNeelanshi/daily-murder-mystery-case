@@ -105,3 +105,16 @@ def test_to_constraints_agrees_with_evaluate_for_every_clue_type() -> None:
     for clue_type in CLUE_TYPES:
         assert outcomes[(clue_type, True)] > 0, f"no true {clue_type} case exercised"
         assert outcomes[(clue_type, False)] > 0, f"no false {clue_type} case exercised"
+
+
+def test_suspect_possible_agrees_with_possible_culprits() -> None:
+    from dailycase.solver import suspect_possible
+
+    for seed in range(8):
+        sc = generate_world(seed)
+        clues = random.Random(seed).sample(enumerate_true_clues(sc.entities, sc.world), 6)
+        possible = possible_culprits(sc.entities, sc.crime, clues)
+        for s in sc.entities.suspects:
+            assert suspect_possible(sc.entities, sc.crime, clues, s) == (s in possible), (
+                f"seed {seed}, suspect {s}"
+            )

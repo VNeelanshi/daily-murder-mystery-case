@@ -3,8 +3,9 @@
 A daily murder-mystery puzzle where a constraint solver guarantees every case has exactly one
 answer. An LLM (from M3) only writes prose around facts the code has already verified.
 
-Status: **Milestone 1 (core engine) done; no generator or story layer yet.** The player UI in
-`site/` exists with one hand-verified sample case. See `SPEC.md` for the full design.
+Status: **Milestones 1-2 done (core engine and generator, template stories only); no LLM story
+layer yet.** The player UI in `site/` exists with one hand-verified sample case. See `SPEC.md`
+for the full design.
 
 ## The problem
 
@@ -19,7 +20,9 @@ seed -> hidden world -> true clues -> sufficient set (solver) -> minimize
      -> red herrings -> difficulty + eliminations -> story -> verify -> cases/<date>.json
 ```
 
-Built so far: hidden world, the 8 clue types, and the solver. The rest is not built yet.
+Built so far: hidden world, the 8 clue types, the solver, minimization, red herrings, a
+provisional difficulty score, elimination explanations, and an offline template story. Not built
+yet: the LLM story layer and round-trip verification (M3).
 
 ## Develop
 
@@ -28,21 +31,23 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"      # Windows (cmd)
 .venv\Scripts\python -m pytest -m "not slow"         # fast suite, offline
 .venv\Scripts\python -m ruff check .
-.venv\Scripts\python -m pytest -m slow               # 1,000-seed entailment sweep
+.venv\Scripts\python -m pytest -m slow               # 1,000-seed entailment sweeps
+.venv\Scripts\python -m dailycase.generate --days 30 # fill missing case files in site\cases
 ```
 
-`make install`, `make test`, and `make test-slow` do the same where `make` is available.
+`make install`, `make test`, `make test-slow`, and `make gen DAYS=30` do the same where `make` is
+available. On Windows, if pytest fails with `PermissionError` on its Temp folder, add
+`--basetemp=.pytest_tmp`.
 
 ## Measured results
 
 | Metric | Result |
 |---|---|
-| Fast suite | 385 tests passed before the seed counts were trimmed; not re-measured since |
 | Entailment + minimality, 1,000 seeds (AC2, AC3) | not measured yet |
 | Generation yield, story fidelity, template fallback, difficulty calibration | not measured yet |
 
-The fast suite includes CP-SAT versus Z3 agreement on a small sample of seeds. That sample uses a
-test-only clue-set builder; AC2 and AC3 are re-checked against the real generator in M2.
+Metrics here come only from `make eval` (M5). The fast suite checks CP-SAT versus Z3 agreement on
+10 seeds of real generator output; the 1,000-seed sweep over the generator is marked `slow`.
 
 ## What failed or surprised me
 

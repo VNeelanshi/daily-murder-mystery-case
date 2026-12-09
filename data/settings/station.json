@@ -1,0 +1,43 @@
+{
+  "theme": "station",
+  "places": ["Kestrel Station", "Vesper Platform", "Halcyon Ring"],
+  "rooms": [
+    {"name": "Airlock", "icon": "🚪"},
+    {"name": "Hydroponics Bay", "icon": "🌱"},
+    {"name": "Command Deck", "icon": "🛰️"},
+    {"name": "Mess Hall", "icon": "🍽️"},
+    {"name": "Cargo Bay", "icon": "📦"},
+    {"name": "Observation Dome", "icon": "🔭"},
+    {"name": "Engine Core", "icon": "⚙️"},
+    {"name": "Med Bay", "icon": "🩺"},
+    {"name": "Laboratory", "icon": "🧬"}
+  ],
+  "items": [
+    {"name": "Plasma Torch", "icon": "🔥"},
+    {"name": "Spanner", "icon": "🔧"},
+    {"name": "Cable Cutter", "icon": "✂️"},
+    {"name": "Oxygen Canister", "icon": "🫧"},
+    {"name": "Data Slate", "icon": "📱"},
+    {"name": "Hull Patch Kit", "icon": "🧰"},
+    {"name": "Pressure Gauge", "icon": "⏲️"},
+    {"name": "Sample Vial", "icon": "🧪"}
+  ],
+  "time_sets": [["08:00", "09:00", "10:00"], ["07:00", "08:00", "09:00"], ["09:00", "10:00", "11:00"]],
+  "suspects": [
+    {"name": "Juno Valdris", "short": "Juno"},
+    {"name": "Hector Brandt", "short": "Hector"},
+    {"name": "Mirela Voss", "short": "Mirela"},
+    {"name": "Tavish Orlin", "short": "Tavish"},
+    {"name": "Ilse Kroner", "short": "Ilse"},
+    {"name": "Dmitri Falk", "short": "Dmitri"},
+    {"name": "Perrin Strand", "short": "Perrin"},
+    {"name": "Odalys Quince", "short": "Odalys"}
+  ],
+  "victims": ["Director Halvorsen", "Commander Thessaly Rhode"],
+  "npcs": ["Quartermaster Bell, the station steward", "Archivist Perl, who logs every door"],
+  "intro_templates": [
+    "Alarms stayed silent aboard {place}, but at {time} {victim} was found in the {room}. Six crew members had been drifting between modules, each carrying something different. {npc} gathered their accounts. Somebody was holding the {item} in the {room} at {time}. Work out who.",
+    "Life aboard {place} is usually dull, so the news hit hard at {time}: {victim} had been found in the {room}. The crew each had an account and a different tool or object. {npc} wrote it all down. Whoever held the {item} was in the {room} at {time}. Work out who."
+  ],
+  "reveal_template": "{culprit} carried the {item} into the {room} at {time}. Everyone else’s shift put them in a different module, or holding something else."
+}
