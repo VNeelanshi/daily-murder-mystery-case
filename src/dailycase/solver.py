@@ -1,0 +1,91 @@
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+from ortools.sat.python import cp_model
+
+from .clues import Clue
+from .schema import Crime, Entities, World
+
+
+class _Context:
+    """Boolean encoding of the hidden world: in_room[s,t,r] and carry[s,i], plus rules R1-R3."""
+
+    def __init__(self, entities: Entities, crime: Crime | None) -> None:
+        self.model = cp_model.CpModel()
+        self.entities = entities
+        e = entities
+        self._room = {
+            (s, t, r): self.model.new_bool_var(f"in_{s}_{t}_{r}")
+            for s in e.suspects
+            for t in e.times
+            for r in e.rooms
+        }
+        self._carry = {
+            (s, i): self.model.new_bool_var(f"carry_{s}_{i}") for s in e.suspects for i in e.items
+        }
+        for s in e.suspects:  # R2
+            for t in e.times:
+                self.model.add_exactly_one([self._room[s, t, r] for r in e.rooms])
+            self.model.add_exactly_one([self._carry[s, i] for i in e.items])  # R1
+        for i in e.items:  # R1
+            self.model.add_exactly_one([self._carry[s, i] for s in e.suspects])
+        if crime is not None:  # R3
+            for s in e.suspects:
+                self.model.add_implication(
+                    self._carry[s, crime.item], self._room[s, crime.time, crime.room]
+                )
+
+    def in_room(self, suspect: str, time: str, room: str) -> cp_model.IntVar:
+        return self._room[suspect, time, room]
+
+    def carry(self, suspect: str, item: str) -> cp_model.IntVar:
+        return self._carry[suspect, item]
+
+
+def _is_feasible(model: cp_model.CpModel) -> bool:
+    solver = cp_model.CpSolver()
+    # Feasibility only, on tiny models: one worker avoids thread start-up cost per solve.
+    solver.parameters.num_workers = 1
+    status = solver.solve(model)
+    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return True
+    if status == cp_model.INFEASIBLE:
+        return False
+    raise RuntimeError(f"CP-SAT returned unexpected status {status}")
+
+
+def _build(entities: Entities, crime: Crime | None, clues: Sequence[Clue]) -> _Context:
+    ctx = _Context(entities, crime)
+    for clue in clues:
+        clue.to_constraints(ctx)
+    return ctx
+
+
+def possible_culprits(entities: Entities, crime: Crime, clues: Sequence[Clue]) -> set[str]:
+    """Suspects who carry the crime item in at least one world consistent with R1-R3 + clues."""
+    possible: set[str] = set()
+    for s in entities.suspects:
+        ctx = _build(entities, crime, clues)  # fresh model: forcing a suspect must not persist
+        ctx.model.add(ctx.carry(s, crime.item) == 1)
+        if _is_feasible(ctx.model):
+            possible.add(s)
+    return possible
+
+
+def entails_culprit(entities: Entities, crime: Crime, clues: Sequence[Clue]) -> str | None:
+    """The culprit if every consistent world agrees on one, else None."""
+    possible = possible_culprits(entities, crime, clues)
+    return next(iter(possible)) if len(possible) == 1 else None
+
+
+def satisfiable_with_world(
+    entities: Entities, crime: Crime | None, clues: Sequence[Clue], world: World
+) -> bool:
+    """Is `world` consistent with R1, R2 (and R3 when `crime` is given) plus all clues?"""
+    ctx = _build(entities, crime, clues)
+    for s in entities.suspects:
+        for t in entities.times:
+            ctx.model.add(ctx.in_room(s, t, world.room_of(s, t)) == 1)
+        ctx.model.add(ctx.carry(s, world.carries[s]) == 1)
+    return _is_feasible(ctx.model)
