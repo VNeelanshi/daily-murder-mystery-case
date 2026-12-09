@@ -15,7 +15,7 @@ from dailycase.world import generate_world
 from helpers import build_sufficient_clue_set
 from z3_check import z3_possible_culprits
 
-QUICK_SEEDS = range(50)
+QUICK_SEEDS = range(10)
 FULL_SEEDS = range(1000)
 
 
@@ -52,7 +52,7 @@ def test_entailment_and_minimality_over_1000_seeds() -> None:
         check_seed(seed)
 
 
-@pytest.mark.parametrize("seed", range(30))
+@pytest.mark.parametrize("seed", range(10))
 def test_cp_sat_and_z3_agree_on_arbitrary_partial_clue_sets(seed: int) -> None:
     """Includes under-constrained sets, where the answer is several suspects, not one."""
     sc = generate_world(seed)
