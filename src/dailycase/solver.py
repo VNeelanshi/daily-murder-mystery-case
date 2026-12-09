@@ -43,15 +43,16 @@ class _Context:
         return self._carry[suspect, item]
 
 
-def _is_feasible(model: cp_model.CpModel) -> bool:
+def _solve(model: cp_model.CpModel) -> cp_model.CpSolver | None:
+    """The solver holding a solution, or None if the model is infeasible."""
     solver = cp_model.CpSolver()
     # Feasibility only, on tiny models: one worker avoids thread start-up cost per solve.
     solver.parameters.num_workers = 1
     status = solver.solve(model)
     if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return True
+        return solver
     if status == cp_model.INFEASIBLE:
-        return False
+        return None
     raise RuntimeError(f"CP-SAT returned unexpected status {status}")
 
 
@@ -64,12 +65,16 @@ def _build(entities: Entities, crime: Crime | None, clues: Sequence[Clue]) -> _C
 
 def possible_culprits(entities: Entities, crime: Crime, clues: Sequence[Clue]) -> set[str]:
     """Suspects who carry the crime item in at least one world consistent with R1-R3 + clues."""
+    ctx = _build(entities, crime, clues)
     possible: set[str] = set()
-    for s in entities.suspects:
-        ctx = _build(entities, crime, clues)  # fresh model: forcing a suspect must not persist
-        ctx.model.add(ctx.carry(s, crime.item) == 1)
-        if _is_feasible(ctx.model):
-            possible.add(s)
+    # Each solution names one carrier of the crime item; ban it and ask again. This finds every
+    # possible culprit in (number of culprits + 1) solves, so a unique answer costs two.
+    while (solver := _solve(ctx.model)) is not None:
+        carrier = next(
+            s for s in entities.suspects if solver.boolean_value(ctx.carry(s, crime.item))
+        )
+        possible.add(carrier)
+        ctx.model.add(ctx.carry(carrier, crime.item) == 0)
     return possible
 
 
@@ -88,4 +93,4 @@ def satisfiable_with_world(
         for t in entities.times:
             ctx.model.add(ctx.in_room(s, t, world.room_of(s, t)) == 1)
         ctx.model.add(ctx.carry(s, world.carries[s]) == 1)
-    return _is_feasible(ctx.model)
+    return _solve(ctx.model) is not None
