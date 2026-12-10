@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import random
 from collections.abc import Sequence
 from datetime import date
@@ -11,7 +12,14 @@ from pydantic import BaseModel, ConfigDict
 
 from .clues import Carries, Clue, enumerate_true_clues
 from .difficulty import difficulty_for
-from .llm import LLMClient
+from .llm import (
+    DEFAULT_CACHE_DIR,
+    DEFAULT_CONFIG_PATH,
+    LLMClient,
+    LLMError,
+    build_client,
+    load_config,
+)
 from .schema import (
     N_ITEMS,
     N_ROOMS,
@@ -26,12 +34,19 @@ from .schema import (
     Scenario,
     SettingOut,
     Solution,
+    StoryOut,
     SuspectOut,
     TimeOut,
 )
 from .settings import Setting, load_settings
 from .solver import possible_culprits, suspect_possible
-from .story import template_reveal, template_story
+from .story import (
+    CULPRIT_PLACEHOLDER,
+    story_facts,
+    template_reveal,
+    template_story,
+    write_story,
+)
 from .world import generate_world
 
 LAUNCH_DATE = date(2026, 12, 8)
@@ -237,9 +252,11 @@ def build_case(
 
     clues_out: list[ClueOut] = []
     clue_ids: dict[tuple[str | int, ...], str] = {}
+    clue_by_id: dict[str, Clue] = {}
     for n, (clue, role) in enumerate(ordered, start=1):
         clue_id = f"c{n}"
         clue_ids[clue.normalize()] = clue_id
+        clue_by_id[clue_id] = clue
         if clue.type == "COUNT":
             speaker, speaker_name = "npc", npc
         else:
@@ -263,6 +280,7 @@ def build_case(
         for suspect, subset in compute_eliminations(formal).items()
     }
 
+    generated_at = f"{case_date.isoformat()}T00:00:00Z"  # fixed, so output stays deterministic
     case = CaseFile(
         id=case_date.isoformat(),
         number=case_number(case_date),
@@ -282,10 +300,7 @@ def build_case(
         answer_salt=ANSWER_SALT,
         answer_hash=hashlib.sha256((ANSWER_SALT + sc.culprit).encode("utf-8")).hexdigest(),
         meta=MetaOut(
-            story_source="template",
-            story_attempts=0,
-            model=None,
-            generated_at=f"{case_date.isoformat()}T00:00:00Z",
+            story_source="template", story_attempts=0, model=None, generated_at=generated_at
         ),
     )
     solution = Solution(
@@ -295,7 +310,37 @@ def build_case(
             setting, culprit=culprit_name, item=item_name, room=room_name, time=time_label
         ),
     )
-    return case, solution
+    if llm is None:
+        return case, solution
+
+    # The LLM may replace prose only: clue text, title, intro and the reveal line. Every other
+    # field above was fixed by code, and write_story rejects any reply that disturbs the clues.
+    facts = story_facts(case, sc.culprit, clue_by_id, place=place, npc_name=npc)
+    result = write_story(facts, clue_by_id, llm)
+    if result.story is None:
+        meta = MetaOut(
+            story_source="template",
+            story_attempts=result.attempts,
+            model=None,
+            generated_at=generated_at,
+        )
+        return case.model_copy(update={"meta": meta}), solution
+    texts = {t.clue_id: t.text for t in result.story.testimonies}
+    case = case.model_copy(
+        update={
+            "clues": [c.model_copy(update={"text": texts[c.id]}) for c in case.clues],
+            "story": StoryOut(title=result.story.title, intro=result.story.intro),
+            "setting": SettingOut(theme=setting.theme, title=result.story.title),
+            "meta": MetaOut(
+                story_source="llm",
+                story_attempts=result.attempts,
+                model=result.model,
+                generated_at=generated_at,
+            ),
+        }
+    )
+    reveal = result.story.reveal_template.replace(CULPRIT_PLACEHOLDER, culprit_name)
+    return case, solution.model_copy(update={"reveal": reveal})
 
 
 def main(argv: Sequence[str] | None = None, *, llm_override: LLMClient | None = None) -> int:
@@ -305,12 +350,23 @@ def main(argv: Sequence[str] | None = None, *, llm_override: LLMClient | None = 
     parser.add_argument("--days", type=int, default=30, help="how many days from --start")
     parser.add_argument("--start", type=date.fromisoformat, default=None, help="YYYY-MM-DD")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--llm", action="store_true", help="write stories with an LLM")
+    parser.add_argument("--llm-config", type=Path, default=DEFAULT_CONFIG_PATH)
     args = parser.parse_args(argv)
     if args.days < 1:
         parser.error("--days must be at least 1")
 
+    llm: LLMClient | None = None
+    if args.llm:
+        try:
+            llm = llm_override or build_client(
+                load_config(args.llm_config), os.environ, cache_dir=DEFAULT_CACHE_DIR
+            )
+        except (LLMError, OSError, ValueError) as exc:
+            parser.error(str(exc))
+
     start = args.start or date.today()  # wall clock only here, at the CLI edge
-    written = publish_days(start, args.days, args.out, load_settings())
+    written = publish_days(start, args.days, args.out, load_settings(), llm)
     print(f"wrote {len(written)} new case(s) to {args.out}")
     return 0
 

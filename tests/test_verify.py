@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 
 import pytest
-from story_helpers import clue_map, extraction_json, facts_for, faithful_extraction, template_case
 
 from dailycase.clues import Together
 from dailycase.llm import FakeLLM, LLMError
@@ -15,6 +14,7 @@ from dailycase.verify import (
     parse_extraction,
     round_trip,
 )
+from story_helpers import clue_map, extraction_json, facts_for, faithful_extraction, template_case
 
 
 def setup(seed: int = 1):

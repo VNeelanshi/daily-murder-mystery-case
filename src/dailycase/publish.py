@@ -34,7 +34,7 @@ def publish_days(
         case_path = out_dir / f"{day.isoformat()}.json"
         if case_path.exists():
             continue
-        case, solution = build_case(seed_for_date(day), day, settings)
+        case, solution = build_case(seed_for_date(day), day, settings, llm)
         _write_json(out_dir / f"{day.isoformat()}.solution.json", solution)
         _write_json(case_path, case)  # case last: its presence marks the day as done
         written.append(day)

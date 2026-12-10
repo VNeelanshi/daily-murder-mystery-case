@@ -3,9 +3,10 @@
 A daily murder-mystery puzzle where a constraint solver guarantees every case has exactly one
 answer. An LLM (from M3) only writes prose around facts the code has already verified.
 
-Status: **Milestones 1-2 done (core engine and generator, template stories only); no LLM story
-layer yet.** The player UI in `site/` exists with one hand-verified sample case. See `SPEC.md`
-for the full design.
+Status: **Milestones 1-3 done (core engine, generator, and an opt-in LLM story layer with a
+template fallback).** The LLM path has only been tested against a scripted fake model, never a
+real one. The player UI in `site/` exists with one hand-verified sample case. See `SPEC.md` for
+the full design.
 
 ## The problem
 
@@ -21,8 +22,11 @@ seed -> hidden world -> true clues -> sufficient set (solver) -> minimize
 ```
 
 Built so far: hidden world, the 8 clue types, the solver, minimization, red herrings, a
-provisional difficulty score, elimination explanations, and an offline template story. Not built
-yet: the LLM story layer and round-trip verification (M3).
+provisional difficulty score, elimination explanations, an offline template story, and the story
+layer: a failover LLM client, structural checks, and a round-trip check that accepts a story only
+if a second model call extracts exactly the original clues. After 3 failed attempts the case
+ships with the template story. The LLM can change only the clue text, title, intro and reveal
+line; code owns every other field.
 
 ## Develop
 
@@ -33,6 +37,13 @@ python -m venv .venv
 .venv\Scripts\python -m ruff check .
 .venv\Scripts\python -m pytest -m slow               # 1,000-seed entailment sweeps
 .venv\Scripts\python -m dailycase.generate --days 30 # fill missing case files in site\cases
+```
+
+LLM stories are off by default. To use them, put model ids in `data/llm.json` (check each
+provider's current docs), set the key variables listed in `.env.example`, and add `--llm`:
+
+```
+.venv\Scripts\python -m dailycase.generate --days 30 --llm
 ```
 
 `make install`, `make test`, `make test-slow`, and `make gen DAYS=30` do the same where `make` is
@@ -59,6 +70,11 @@ Metrics here come only from `make eval` (M5). The fast suite checks CP-SAT versu
 - OR-Tools 9.15 has no `.Not()` on literals; the method is `.negated()`. I checked the installed
   package instead of relying on memory.
 - `make` is not installed on the Windows development machine, so local runs use pytest directly.
+- The tests caught two of my own mistakes in M3: `publish_days` accepted an `llm` argument but
+  never passed it on, and one test I wrote gave a provider a key, so it could never fail the way
+  it claimed to.
+- The writer cannot name the culprit in the reveal line, because it is never told who it is. It
+  writes a `{culprit}` placeholder and code fills in the name.
 - The hand-made sample case in `site/cases/` stores clue `args` as 0-based integers, while SPEC
   section 6 shows string ids. Generated cases use string ids as the spec says. The UI does not
   read `args`, so the sample still plays; it gets replaced by generated cases in M4.

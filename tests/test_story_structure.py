@@ -3,13 +3,6 @@ from __future__ import annotations
 import json
 
 import pytest
-from story_helpers import (
-    clue_map,
-    culprit_of,
-    facts_for,
-    good_output,
-    template_case,
-)
 
 from dailycase.story import (
     MAX_TESTIMONY_WORDS,
@@ -18,6 +11,13 @@ from dailycase.story import (
     build_story_prompt,
     check_story,
     parse_story,
+)
+from story_helpers import (
+    clue_map,
+    culprit_of,
+    facts_for,
+    good_output,
+    template_case,
 )
 
 SEEDS = range(4)

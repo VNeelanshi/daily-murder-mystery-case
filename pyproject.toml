@@ -27,6 +27,10 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+filterwarnings = [
+    # `Testimony` is a story model, not a test class; its name only looks like one to pytest.
+    "ignore:cannot collect test class 'Testimony'",
+]
 markers = [
     "slow: long-running checks (e.g. the 1,000-seed entailment sweep)",
 ]

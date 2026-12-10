@@ -295,10 +295,10 @@ def test_build_client_keeps_config_order() -> None:
 
 def test_build_client_with_nothing_usable_explains_what_is_missing() -> None:
     with pytest.raises(LLMError) as err:
-        build_client(two_provider_config(), {"A_KEY": "super-secret"})
+        build_client(two_provider_config(), {"UNRELATED": "super-secret"})
     message = str(err.value)
     assert "no usable" in message.lower()
-    assert "B_KEY" in message
+    assert "A_KEY" in message and "B_KEY" in message
     assert "super-secret" not in message
 
 
