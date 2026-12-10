@@ -205,6 +205,23 @@ class FakeLLM:
         return LLMResult(text=text, model=self.model, provider="fake")
 
 
+class MeteredLLM:
+    """Passes calls through and totals the tokens reported by the provider."""
+
+    def __init__(self, inner: LLMClient) -> None:
+        self._inner = inner
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.calls = 0
+
+    def complete(self, system: str, user: str) -> LLMResult:
+        result = self._inner.complete(system, user)  # a failed call raises before any counting
+        self.prompt_tokens += result.prompt_tokens
+        self.completion_tokens += result.completion_tokens
+        self.calls += 1
+        return result
+
+
 def build_client(
     config: LLMConfig,
     env: Mapping[str, str],

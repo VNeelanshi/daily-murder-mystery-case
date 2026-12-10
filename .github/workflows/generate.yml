@@ -1,0 +1,49 @@
+# Fills in case files for the next 30 days (only dates that do not exist yet), tests, commits.
+# Provider keys come from repository secrets. Set the repository variable USE_LLM to "true"
+# (Settings > Secrets and variables > Actions > Variables) to write stories with an LLM;
+# otherwise cases get template stories. Action versions are from memory: check and bump.
+name: Generate cases
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: make install
+      - run: make gen DAYS=30 GEN_ARGS="${{ vars.USE_LLM == 'true' && '--llm' || '' }}"
+      - run: make test
+      - name: Commit new cases
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/cases
+          if git diff --cached --quiet; then
+            echo "No new cases."
+          else
+            git commit -m "Add generated cases"
+            git push
+            # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy explicitly.
+            gh workflow run pages.yml
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

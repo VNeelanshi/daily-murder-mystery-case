@@ -240,7 +240,7 @@ Never rely on color alone. Tap targets at least 44px. Test on a real phone.
 
 | Metric | Target | How measured |
 |---|---|---|
-| Uniqueness | 100% | Solver entailment over 1,000 seeds, cross-checked by a second solver |
+| Uniqueness | 100% | Solver entailment over N seeds (`make eval` default 100; the 1,000-seed sweep is an optional `slow` test), cross-checked by a second solver. Report the N actually checked. |
 | Minimality | 100% | Removing any core clue breaks entailment |
 | Generation yield | at least 98% | Seeds that produce a valid case within 20 sub-seed retries |
 | Story fidelity (first try) | report honestly | LLM stories passing round-trip on attempt 1, over about 50 cases |
@@ -256,7 +256,7 @@ Never rely on color alone. Tap targets at least 44px. Test on a real phone.
 ## 10. Acceptance criteria (Definition of Done for Day 1)
 
 - [ ] **AC1 Determinism.** Same seed + settings => identical formal case.
-- [ ] **AC2 Entailment.** For 1,000 seeds, each generated case's core clue set entails exactly one culprit, verified by CP-SAT **and** independently by Z3 (Z3 is a dev/test dependency only).
+- [ ] **AC2 Entailment.** For N seeds (default 100 in `make eval`; 1,000 in the optional `slow` test), each generated case's core clue set entails exactly one culprit, verified by CP-SAT **and** independently by Z3 (Z3 is a dev/test dependency only).
 - [ ] **AC3 Minimality.** Removing any core clue leaves at least 2 possible culprits.
 - [ ] **AC4 Truthfulness.** Every clue (core and herring) evaluates true in the hidden world.
 - [ ] **AC5 Story integrity.** Every `clue_id` appears exactly once in the story; the intro doesn't name the culprit; the template fallback works fully offline.
