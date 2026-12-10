@@ -1,0 +1,27 @@
+{
+  "generator": {
+    "seeds": 100,
+    "generated": 100,
+    "failures": [],
+    "unique_ok": 100,
+    "minimal_ok": 100,
+    "cross_checked": true,
+    "cross_check_disagreements": 0,
+    "core_size_min": 3,
+    "core_size_mean": 8.02,
+    "core_size_max": 12,
+    "tier_counts": {
+      "medium": 65,
+      "easy": 14,
+      "hard": 21
+    }
+  },
+  "stories": null,
+  "calibration": {
+    "spearman": null,
+    "rows": 0,
+    "cases": 0,
+    "fair_rate": null,
+    "reason": "needs at least 8 playtest rows, have 0"
+  }
+}
