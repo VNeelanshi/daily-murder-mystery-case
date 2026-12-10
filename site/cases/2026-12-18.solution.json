@@ -1,0 +1,36 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c1"
+    ],
+    "s2": [
+      "c1",
+      "c2",
+      "c3",
+      "c7",
+      "c8"
+    ],
+    "s3": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ],
+    "s4": [
+      "c9"
+    ],
+    "s6": [
+      "c1",
+      "c3",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "reveal": "Ferris Holloway carried the signal lamp into the Galley at 10 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -5,6 +5,186 @@
       "number": 1,
       "file": "2026-12-08.json",
       "tier": "medium"
+    },
+    {
+      "date": "2026-12-09",
+      "number": 2,
+      "file": "2026-12-09.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-10",
+      "number": 3,
+      "file": "2026-12-10.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-11",
+      "number": 4,
+      "file": "2026-12-11.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-12",
+      "number": 5,
+      "file": "2026-12-12.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-13",
+      "number": 6,
+      "file": "2026-12-13.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-14",
+      "number": 7,
+      "file": "2026-12-14.json",
+      "tier": "hard"
+    },
+    {
+      "date": "2026-12-15",
+      "number": 8,
+      "file": "2026-12-15.json",
+      "tier": "easy"
+    },
+    {
+      "date": "2026-12-16",
+      "number": 9,
+      "file": "2026-12-16.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-17",
+      "number": 10,
+      "file": "2026-12-17.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-18",
+      "number": 11,
+      "file": "2026-12-18.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-19",
+      "number": 12,
+      "file": "2026-12-19.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-20",
+      "number": 13,
+      "file": "2026-12-20.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-21",
+      "number": 14,
+      "file": "2026-12-21.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-22",
+      "number": 15,
+      "file": "2026-12-22.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-23",
+      "number": 16,
+      "file": "2026-12-23.json",
+      "tier": "easy"
+    },
+    {
+      "date": "2026-12-24",
+      "number": 17,
+      "file": "2026-12-24.json",
+      "tier": "easy"
+    },
+    {
+      "date": "2026-12-25",
+      "number": 18,
+      "file": "2026-12-25.json",
+      "tier": "hard"
+    },
+    {
+      "date": "2026-12-26",
+      "number": 19,
+      "file": "2026-12-26.json",
+      "tier": "easy"
+    },
+    {
+      "date": "2026-12-27",
+      "number": 20,
+      "file": "2026-12-27.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-28",
+      "number": 21,
+      "file": "2026-12-28.json",
+      "tier": "hard"
+    },
+    {
+      "date": "2026-12-29",
+      "number": 22,
+      "file": "2026-12-29.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2026-12-30",
+      "number": 23,
+      "file": "2026-12-30.json",
+      "tier": "hard"
+    },
+    {
+      "date": "2026-12-31",
+      "number": 24,
+      "file": "2026-12-31.json",
+      "tier": "hard"
+    },
+    {
+      "date": "2027-01-01",
+      "number": 25,
+      "file": "2027-01-01.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-02",
+      "number": 26,
+      "file": "2027-01-02.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-03",
+      "number": 27,
+      "file": "2027-01-03.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-04",
+      "number": 28,
+      "file": "2027-01-04.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-05",
+      "number": 29,
+      "file": "2027-01-05.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-06",
+      "number": 30,
+      "file": "2027-01-06.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-07",
+      "number": 31,
+      "file": "2027-01-07.json",
+      "tier": "medium"
     }
   ]
 }

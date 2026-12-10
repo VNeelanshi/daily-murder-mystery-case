@@ -1,0 +1,292 @@
+{
+  "id": "2026-12-13",
+  "number": 6,
+  "seed": 150835237447762,
+  "difficulty": {
+    "tier": "medium",
+    "score": 15,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Letter Opener at Thistlewick Hall"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Odette Vance",
+        "short": "Odette",
+        "initials": "OV",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Cornelius Fenn",
+        "short": "Cornelius",
+        "initials": "CF",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Gideon Marsh",
+        "short": "Gideon",
+        "initials": "GM",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Isolde Crane",
+        "short": "Isolde",
+        "initials": "IC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Priya Thornwood",
+        "short": "Priya",
+        "initials": "PT",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r2",
+        "name": "Library",
+        "icon": "📚"
+      },
+      {
+        "id": "r3",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r4",
+        "name": "Billiard Room",
+        "icon": "🎱"
+      },
+      {
+        "id": "r5",
+        "name": "Kitchen",
+        "icon": "🍳"
+      },
+      {
+        "id": "r6",
+        "name": "Cellar",
+        "icon": "🍷"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i2",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i3",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i4",
+        "name": "Lead Pipe",
+        "icon": "🔩"
+      },
+      {
+        "id": "i5",
+        "name": "Wrench",
+        "icon": "🔧"
+      },
+      {
+        "id": "i6",
+        "name": "Candlestick",
+        "icon": "🕯️"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r3",
+    "time": "t2",
+    "item": "i3",
+    "victim": "Sir Hollis Dunmore"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the letter opener was in the Ballroom at 8 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Letter Opener at Thistlewick Hall",
+    "intro": "It was meant to be a quiet night at Thistlewick Hall, until Sir Hollis Dunmore was found in the Ballroom at 8 PM. The guests all had stories, and each had been carrying a different object. Mrs. Hale, the housekeeper kept careful notes. Whoever held the letter opener was in the Ballroom at 8 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s5",
+        "r": "r1",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Priya Thornwood",
+      "text": "Isolde was in the Study at 9 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Cornelius Fenn",
+      "text": "Odette and Isolde were in different rooms at 9 PM."
+    },
+    {
+      "id": "c3",
+      "role": "herring",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Marisol Kade",
+      "text": "Odette and Isolde were in different rooms at 7 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s6",
+        "r": "r1",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Isolde Crane",
+      "text": "Priya was in the Study at 8 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Marisol Kade",
+      "text": "Gideon did not carry the letter opener."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Marisol Kade",
+      "text": "Cornelius did not carry the letter opener."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i3",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Odette Vance",
+      "text": "Isolde was in the same room as whoever carried the letter opener at 9 PM."
+    },
+    {
+      "id": "c8",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r4",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Marisol Kade",
+      "text": "Gideon was in the Billiard Room at 7 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r5",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Odette Vance",
+      "text": "Marisol was in the Kitchen at 9 PM."
+    },
+    {
+      "id": "c10",
+      "role": "herring",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s3",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Isolde Crane",
+      "text": "Cornelius and Gideon were in different rooms at 7 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-13T00:00:00Z"
+  }
+}

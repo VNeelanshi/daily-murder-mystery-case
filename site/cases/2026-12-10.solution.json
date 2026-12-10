@@ -1,0 +1,22 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c6"
+    ],
+    "s3": [
+      "c2"
+    ],
+    "s4": [
+      "c5"
+    ],
+    "s5": [
+      "c1",
+      "c4"
+    ],
+    "s6": [
+      "c7"
+    ]
+  },
+  "reveal": "Juno Valdris carried the plasma torch into the Airlock at 09:00. Everyone else’s shift put them in a different module, or holding something else."
+}

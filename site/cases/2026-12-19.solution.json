@@ -1,0 +1,24 @@
+{
+  "culprit": "s3",
+  "eliminations": {
+    "s1": [
+      "c8"
+    ],
+    "s2": [
+      "c4"
+    ],
+    "s4": [
+      "c5",
+      "c9"
+    ],
+    "s5": [
+      "c2",
+      "c7"
+    ],
+    "s6": [
+      "c3",
+      "c7"
+    ]
+  },
+  "reveal": "Gideon Marsh carried the poison vial into the Ballroom at 9 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -1,0 +1,240 @@
+{
+  "id": "2026-12-21",
+  "number": 14,
+  "seed": 104340842932796,
+  "difficulty": {
+    "tier": "medium",
+    "score": 15,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Dagger at Wrenfield Manor"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Isolde Crane",
+        "short": "Isolde",
+        "initials": "IC",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Priya Thornwood",
+        "short": "Priya",
+        "initials": "PT",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Winifred Ludlow",
+        "short": "Winifred",
+        "initials": "WL",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Odette Vance",
+        "short": "Odette",
+        "initials": "OV",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Tobias Sloe",
+        "short": "Tobias",
+        "initials": "TS",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r2",
+        "name": "Conservatory",
+        "icon": "🌿"
+      },
+      {
+        "id": "r3",
+        "name": "Library",
+        "icon": "📚"
+      },
+      {
+        "id": "r4",
+        "name": "Pantry",
+        "icon": "🥫"
+      },
+      {
+        "id": "r5",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r6",
+        "name": "Cellar",
+        "icon": "🍷"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Lead Pipe",
+        "icon": "🔩"
+      },
+      {
+        "id": "i2",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i3",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i4",
+        "name": "Dagger",
+        "icon": "🗡️"
+      },
+      {
+        "id": "i5",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i6",
+        "name": "Fire Poker",
+        "icon": "🔥"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r4",
+    "time": "t2",
+    "item": "i4",
+    "victim": "Lord Ashworth"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the dagger was in the Pantry at 9 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Dagger at Wrenfield Manor",
+    "intro": "Lord Ashworth's evening at Wrenfield Manor ended abruptly at 9 PM, when the lights flickered and a commotion rose from the Pantry. Six guests were in the house, each carrying something different. Mr. Pettigrew, the butler wrote down what everyone said. Somebody was holding the dagger in the Pantry at 9 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r6",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Isolde Crane",
+      "text": "Winifred was in the Cellar at 9 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s4",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Odette Vance",
+      "text": "Marisol and Winifred were together at 9 PM."
+    },
+    {
+      "id": "c3",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r3",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Isolde Crane",
+      "text": "Marisol was not in the Library at 10 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Marisol Kade",
+      "text": "Tobias was not in the Pantry at 9 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i4"
+      },
+      "speaker": "s2",
+      "speaker_name": "Marisol Kade",
+      "text": "Isolde did not carry the dagger."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i5"
+      },
+      "speaker": "s5",
+      "speaker_name": "Odette Vance",
+      "text": "Priya carried the rope."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-21T00:00:00Z"
+  }
+}

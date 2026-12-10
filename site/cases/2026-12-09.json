@@ -1,0 +1,304 @@
+{
+  "id": "2026-12-09",
+  "number": 2,
+  "seed": 110551406124344,
+  "difficulty": {
+    "tier": "medium",
+    "score": 18,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Anchor Chain at Halcyon Drift"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Beatrix Coyle",
+        "short": "Beatrix",
+        "initials": "BC",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Seraphina Dole",
+        "short": "Seraphina",
+        "initials": "SD",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r2",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      },
+      {
+        "id": "r3",
+        "name": "Engine Room",
+        "icon": "⚙️"
+      },
+      {
+        "id": "r4",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r5",
+        "name": "Cargo Hold",
+        "icon": "📦"
+      },
+      {
+        "id": "r6",
+        "name": "Casino",
+        "icon": "🎰"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Signal Lamp",
+        "icon": "🔦"
+      },
+      {
+        "id": "i2",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      },
+      {
+        "id": "i3",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i4",
+        "name": "Life Ring",
+        "icon": "🛟"
+      },
+      {
+        "id": "i5",
+        "name": "Deck Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i6",
+        "name": "Anchor Chain",
+        "icon": "⛓️"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r2",
+    "time": "t1",
+    "item": "i6",
+    "victim": "Commodore Brandeis"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the anchor chain was in the Observation Deck at 8 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Anchor Chain at Halcyon Drift",
+    "intro": "A hush fell over the Halcyon Drift at 8 PM, when Commodore Brandeis was discovered in the Observation Deck. Six passengers had been moving about the ship, each carrying something different. Steward Mabry, who ran the evening service noted down what everyone told them. Somebody was holding the anchor chain in the Observation Deck at 8 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s5",
+        "r": "r5",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Seraphina was in the Cargo Hold at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s3",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Lysander and Rupert were in different rooms at 10 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Imogen Vale",
+      "text": "Seraphina carried the brass telescope."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i6",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rupert Nash",
+      "text": "Beatrix was in the same room as whoever carried the anchor chain at 10 PM."
+    },
+    {
+      "id": "c5",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Lysander Pryce",
+      "text": "Ferris did not carry the brass telescope."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Lysander Pryce",
+      "text": "Beatrix and Imogen were together at 8 PM."
+    },
+    {
+      "id": "c7",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Seraphina Dole",
+      "text": "Ferris did not carry the signal lamp."
+    },
+    {
+      "id": "c8",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r4",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Lysander Pryce",
+      "text": "Imogen was not in the Bridge at 10 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s1",
+        "r": "r3",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rupert Nash",
+      "text": "Beatrix was in the Engine Room at 8 PM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s2",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rupert Nash",
+      "text": "Beatrix and Lysander were together at 10 PM."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i3",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Seraphina Dole",
+      "text": "Ferris was in the same room as whoever carried the brass telescope at 8 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "601ec0b85b17096436304ea5a7baa009bdcf01c578265eda99885a62efe06f90",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-09T00:00:00Z"
+  }
+}

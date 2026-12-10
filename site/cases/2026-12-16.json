@@ -1,0 +1,279 @@
+{
+  "id": "2026-12-16",
+  "number": 9,
+  "seed": 76821381228165,
+  "difficulty": {
+    "tier": "medium",
+    "score": 15,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Letter Opener at Ashgrove House"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Barnaby Quill",
+        "short": "Barnaby",
+        "initials": "BQ",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Odette Vance",
+        "short": "Odette",
+        "initials": "OV",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Cornelius Fenn",
+        "short": "Cornelius",
+        "initials": "CF",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Isolde Crane",
+        "short": "Isolde",
+        "initials": "IC",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Priya Thornwood",
+        "short": "Priya",
+        "initials": "PT",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r2",
+        "name": "Kitchen",
+        "icon": "🍳"
+      },
+      {
+        "id": "r3",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r4",
+        "name": "Billiard Room",
+        "icon": "🎱"
+      },
+      {
+        "id": "r5",
+        "name": "Cellar",
+        "icon": "🍷"
+      },
+      {
+        "id": "r6",
+        "name": "Pantry",
+        "icon": "🥫"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Fire Poker",
+        "icon": "🔥"
+      },
+      {
+        "id": "i2",
+        "name": "Dagger",
+        "icon": "🗡️"
+      },
+      {
+        "id": "i3",
+        "name": "Candlestick",
+        "icon": "🕯️"
+      },
+      {
+        "id": "i4",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i5",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i6",
+        "name": "Lead Pipe",
+        "icon": "🔩"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t2",
+    "item": "i4",
+    "victim": "Lady Pemberlow"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the letter opener was in the Cellar at 8 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Letter Opener at Ashgrove House",
+    "intro": "Lady Pemberlow's evening at Ashgrove House ended abruptly at 8 PM, when the lights flickered and a commotion rose from the Cellar. Six guests were in the house, each carrying something different. Mr. Pettigrew, the butler wrote down what everyone said. Somebody was holding the letter opener in the Cellar at 8 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i4",
+        "t": "t3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Isolde Crane",
+      "text": "Priya was in the same room as whoever carried the letter opener at 9 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Marisol Kade",
+      "text": "Odette and Priya were in different rooms at 7 PM."
+    },
+    {
+      "id": "c3",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Cornelius Fenn",
+      "text": "Odette did not carry the dagger."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r3",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Priya Thornwood",
+      "text": "Cornelius was in the Study at 8 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i4"
+      },
+      "speaker": "s6",
+      "speaker_name": "Marisol Kade",
+      "text": "Barnaby did not carry the letter opener."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r6",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Priya Thornwood",
+      "text": "Marisol was not in the Pantry at 7 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i4",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Marisol Kade",
+      "text": "Priya was in the same room as whoever carried the letter opener at 7 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s4",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Cornelius Fenn",
+      "text": "Isolde and Priya were in different rooms at 9 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s5",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Barnaby Quill",
+      "text": "Priya and Marisol were in different rooms at 7 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-16T00:00:00Z"
+  }
+}

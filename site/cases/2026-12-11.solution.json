@@ -1,0 +1,35 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c9"
+    ],
+    "s2": [
+      "c2",
+      "c3",
+      "c4",
+      "c9"
+    ],
+    "s3": [
+      "c4"
+    ],
+    "s4": [
+      "c1",
+      "c5",
+      "c6",
+      "c8",
+      "c9"
+    ],
+    "s6": [
+      "c2",
+      "c3",
+      "c4",
+      "c9"
+    ]
+  },
+  "reveal": "Nadia Corbin carried the whisk into the Cold Store at 5 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

@@ -1,0 +1,280 @@
+{
+  "id": "2026-12-19",
+  "number": 12,
+  "seed": 96162214923009,
+  "difficulty": {
+    "tier": "medium",
+    "score": 17,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Poison Vial at Thistlewick Hall"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Priya Thornwood",
+        "short": "Priya",
+        "initials": "PT",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Barnaby Quill",
+        "short": "Barnaby",
+        "initials": "BQ",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Gideon Marsh",
+        "short": "Gideon",
+        "initials": "GM",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Odette Vance",
+        "short": "Odette",
+        "initials": "OV",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Tobias Sloe",
+        "short": "Tobias",
+        "initials": "TS",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Winifred Ludlow",
+        "short": "Winifred",
+        "initials": "WL",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Billiard Room",
+        "icon": "🎱"
+      },
+      {
+        "id": "r2",
+        "name": "Conservatory",
+        "icon": "🌿"
+      },
+      {
+        "id": "r3",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r4",
+        "name": "Pantry",
+        "icon": "🥫"
+      },
+      {
+        "id": "r5",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r6",
+        "name": "Kitchen",
+        "icon": "🍳"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Candlestick",
+        "icon": "🕯️"
+      },
+      {
+        "id": "i2",
+        "name": "Fire Poker",
+        "icon": "🔥"
+      },
+      {
+        "id": "i3",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i4",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i5",
+        "name": "Dagger",
+        "icon": "🗡️"
+      },
+      {
+        "id": "i6",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t3",
+    "item": "i6",
+    "victim": "Lady Pemberlow"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the poison vial was in the Ballroom at 9 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Poison Vial at Thistlewick Hall",
+    "intro": "It was meant to be a quiet night at Thistlewick Hall, until Lady Pemberlow was found in the Ballroom at 9 PM. The guests all had stories, and each had been carrying a different object. Mrs. Hale, the housekeeper kept careful notes. Whoever held the poison vial was in the Ballroom at 9 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s2",
+        "i": "i4",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Barnaby was in the same room as whoever carried the letter opener at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Barnaby Quill",
+      "text": "Gideon and Tobias were in different rooms at 9 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Odette Vance",
+      "text": "Gideon and Winifred were in different rooms at 9 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r5",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Gideon Marsh",
+      "text": "Barnaby was not in the Ballroom at 9 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i6",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Tobias Sloe",
+      "text": "Priya was in the same room as whoever carried the poison vial at 9 PM."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r1",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Odette Vance",
+      "text": "Winifred was not in the Billiard Room at 7 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r5",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Priya Thornwood",
+      "text": "Gideon was in the Ballroom at 9 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i4"
+      },
+      "speaker": "s4",
+      "speaker_name": "Odette Vance",
+      "text": "Priya carried the letter opener."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Priya and Odette were in different rooms at 9 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "cfcce89bb9c4575c3625c2183a3cdcc567985e4e3bba9e64468585f2b4b08c9f",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-19T00:00:00Z"
+  }
+}

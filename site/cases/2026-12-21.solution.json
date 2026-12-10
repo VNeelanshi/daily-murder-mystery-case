@@ -1,0 +1,22 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c5"
+    ],
+    "s2": [
+      "c1",
+      "c2"
+    ],
+    "s3": [
+      "c6"
+    ],
+    "s4": [
+      "c1"
+    ],
+    "s6": [
+      "c4"
+    ]
+  },
+  "reveal": "Odette Vance carried the dagger into the Pantry at 9 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -1,0 +1,279 @@
+{
+  "id": "2026-12-11",
+  "number": 4,
+  "seed": 72499194691681,
+  "difficulty": {
+    "tier": "medium",
+    "score": 18,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Whisk at Golden Crumb Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hugo Lindqvist",
+        "short": "Hugo",
+        "initials": "HL",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Matilda Hargrove",
+        "short": "Matilda",
+        "initials": "MH",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Rosalind Pike",
+        "short": "Rosalind",
+        "initials": "RP",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Oswin Tully",
+        "short": "Oswin",
+        "initials": "OT",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Proving Room",
+        "icon": "🍞"
+      },
+      {
+        "id": "r2",
+        "name": "Cafe Corner",
+        "icon": "☕"
+      },
+      {
+        "id": "r3",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      },
+      {
+        "id": "r4",
+        "name": "Flour Loft",
+        "icon": "🌾"
+      },
+      {
+        "id": "r5",
+        "name": "Front Counter",
+        "icon": "🧁"
+      },
+      {
+        "id": "r6",
+        "name": "Cold Store",
+        "icon": "🧊"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "5 AM"
+      },
+      {
+        "id": "t2",
+        "label": "6 AM"
+      },
+      {
+        "id": "t3",
+        "label": "7 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      },
+      {
+        "id": "i2",
+        "name": "Whisk",
+        "icon": "🥄"
+      },
+      {
+        "id": "i3",
+        "name": "Bread Knife",
+        "icon": "🔪"
+      },
+      {
+        "id": "i4",
+        "name": "Marzipan Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i5",
+        "name": "Piping Bag",
+        "icon": "🎂"
+      },
+      {
+        "id": "i6",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r6",
+    "time": "t1",
+    "item": "i2",
+    "victim": "Madame Ottoline Fry"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the whisk was in the Cold Store at 5 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Whisk at Golden Crumb Bakery",
+    "intro": "The ovens at Golden Crumb Bakery were warming up when Madame Ottoline Fry was found in the Cold Store at 5 AM. Six staff had been darting about before dawn, each carrying something different. Mr. Bascombe, the first customer of the day listened to everyone. Somebody was holding the whisk in the Cold Store at 5 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i1",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Clementine was in the same room as whoever carried the rolling pin at 5 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i3",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Clementine Ashby",
+      "text": "Oswin was in the same room as whoever carried the bread knife at 5 AM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s2",
+        "i": "i3",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda was in the same room as whoever carried the bread knife at 5 AM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Clementine Ashby",
+      "text": "Rosalind carried the bread knife."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s4",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Oswin Tully",
+      "text": "Clementine and Nadia were together at 5 AM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i1",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine was in the same room as whoever carried the rolling pin at 7 AM."
+    },
+    {
+      "id": "c7",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Oswin did not carry the rolling pin."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s4",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine and Nadia were in different rooms at 7 AM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r6",
+        "t": "t1",
+        "n": 2
+      },
+      "speaker": "npc",
+      "speaker_name": "Mr. Bascombe, the first customer of the day",
+      "text": "Exactly 2 people were in the Cold Store at 5 AM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-11T00:00:00Z"
+  }
+}

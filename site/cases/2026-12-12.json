@@ -1,0 +1,303 @@
+{
+  "id": "2026-12-12",
+  "number": 5,
+  "seed": 123076663972612,
+  "difficulty": {
+    "tier": "medium",
+    "score": 17,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "station",
+    "title": "The Hull Patch Kit at Kestrel Station"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Odalys Quince",
+        "short": "Odalys",
+        "initials": "OQ",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Perrin Strand",
+        "short": "Perrin",
+        "initials": "PS",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Mirela Voss",
+        "short": "Mirela",
+        "initials": "MV",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Tavish Orlin",
+        "short": "Tavish",
+        "initials": "TO",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Ilse Kroner",
+        "short": "Ilse",
+        "initials": "IK",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Juno Valdris",
+        "short": "Juno",
+        "initials": "JV",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Airlock",
+        "icon": "🚪"
+      },
+      {
+        "id": "r2",
+        "name": "Engine Core",
+        "icon": "⚙️"
+      },
+      {
+        "id": "r3",
+        "name": "Cargo Bay",
+        "icon": "📦"
+      },
+      {
+        "id": "r4",
+        "name": "Med Bay",
+        "icon": "🩺"
+      },
+      {
+        "id": "r5",
+        "name": "Mess Hall",
+        "icon": "🍽️"
+      },
+      {
+        "id": "r6",
+        "name": "Laboratory",
+        "icon": "🧬"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "07:00"
+      },
+      {
+        "id": "t2",
+        "label": "08:00"
+      },
+      {
+        "id": "t3",
+        "label": "09:00"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Oxygen Canister",
+        "icon": "🫧"
+      },
+      {
+        "id": "i2",
+        "name": "Plasma Torch",
+        "icon": "🔥"
+      },
+      {
+        "id": "i3",
+        "name": "Hull Patch Kit",
+        "icon": "🧰"
+      },
+      {
+        "id": "i4",
+        "name": "Pressure Gauge",
+        "icon": "⏲️"
+      },
+      {
+        "id": "i5",
+        "name": "Spanner",
+        "icon": "🔧"
+      },
+      {
+        "id": "i6",
+        "name": "Cable Cutter",
+        "icon": "✂️"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r1",
+    "time": "t1",
+    "item": "i3",
+    "victim": "Director Halvorsen"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the hull patch kit was in the Airlock at 07:00.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Hull Patch Kit at Kestrel Station",
+    "intro": "Alarms stayed silent aboard Kestrel Station, but at 07:00 Director Halvorsen was found in the Airlock. Six crew members had been drifting between modules, each carrying something different. Archivist Perl, who logs every door gathered their accounts. Somebody was holding the hull patch kit in the Airlock at 07:00. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s3",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Perrin and Mirela were in different rooms at 07:00."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i6"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Perrin did not carry the cable cutter."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i6",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Odalys was in the same room as whoever carried the cable cutter at 07:00."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i3",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Mirela Voss",
+      "text": "Tavish was in the same room as whoever carried the hull patch kit at 07:00."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Odalys Quince",
+      "text": "Perrin and Juno were in different rooms at 07:00."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i4"
+      },
+      "speaker": "s1",
+      "speaker_name": "Odalys Quince",
+      "text": "Perrin did not carry the pressure gauge."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Mirela Voss",
+      "text": "Perrin and Tavish were together at 07:00."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i4",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Perrin Strand",
+      "text": "Tavish was in the same room as whoever carried the pressure gauge at 07:00."
+    },
+    {
+      "id": "c9",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i4"
+      },
+      "speaker": "s1",
+      "speaker_name": "Odalys Quince",
+      "text": "Juno did not carry the pressure gauge."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Perrin and Ilse were in different rooms at 07:00."
+    },
+    {
+      "id": "c11",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Odalys did not carry the oxygen canister."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "601ec0b85b17096436304ea5a7baa009bdcf01c578265eda99885a62efe06f90",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-12T00:00:00Z"
+  }
+}

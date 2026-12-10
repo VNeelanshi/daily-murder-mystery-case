@@ -1,0 +1,24 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c2",
+      "c7"
+    ],
+    "s2": [
+      "c6"
+    ],
+    "s3": [
+      "c5"
+    ],
+    "s4": [
+      "c1",
+      "c7",
+      "c9"
+    ],
+    "s6": [
+      "c4"
+    ]
+  },
+  "reveal": "Isolde Crane carried the letter opener into the Ballroom at 8 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -1,0 +1,21 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c5"
+    ],
+    "s2": [
+      "c3"
+    ],
+    "s3": [
+      "c2"
+    ],
+    "s4": [
+      "c6"
+    ],
+    "s6": [
+      "c8"
+    ]
+  },
+  "reveal": "Hugo Lindqvist carried the marzipan mallet into the Pastry Station at 8 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

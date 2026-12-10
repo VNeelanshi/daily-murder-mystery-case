@@ -1,0 +1,55 @@
+{
+  "culprit": "s4",
+  "eliminations": {
+    "s1": [
+      "c2",
+      "c6",
+      "c9",
+      "c10",
+      "c11"
+    ],
+    "s2": [
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15"
+    ],
+    "s3": [
+      "c8"
+    ],
+    "s5": [
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15"
+    ],
+    "s6": [
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15"
+    ]
+  },
+  "reveal": "Nadia Corbin carried the cake slicer into the Flour Loft at 7 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

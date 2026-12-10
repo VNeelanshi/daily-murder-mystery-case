@@ -1,0 +1,254 @@
+{
+  "id": "2026-12-15",
+  "number": 8,
+  "seed": 212928610448164,
+  "difficulty": {
+    "tier": "easy",
+    "score": 13,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Marzipan Mallet at Marigold Lane Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hugo Lindqvist",
+        "short": "Hugo",
+        "initials": "HL",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Juniper Bloom",
+        "short": "Juniper",
+        "initials": "JB",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Oswin Tully",
+        "short": "Oswin",
+        "initials": "OT",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Matilda Hargrove",
+        "short": "Matilda",
+        "initials": "MH",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Loading Dock",
+        "icon": "🚚"
+      },
+      {
+        "id": "r2",
+        "name": "Cold Store",
+        "icon": "🧊"
+      },
+      {
+        "id": "r3",
+        "name": "Flour Loft",
+        "icon": "🌾"
+      },
+      {
+        "id": "r4",
+        "name": "Front Counter",
+        "icon": "🧁"
+      },
+      {
+        "id": "r5",
+        "name": "Proving Room",
+        "icon": "🍞"
+      },
+      {
+        "id": "r6",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "4 AM"
+      },
+      {
+        "id": "t2",
+        "label": "5 AM"
+      },
+      {
+        "id": "t3",
+        "label": "6 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Marzipan Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i2",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      },
+      {
+        "id": "i3",
+        "name": "Whisk",
+        "icon": "🥄"
+      },
+      {
+        "id": "i4",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      },
+      {
+        "id": "i5",
+        "name": "Cake Slicer",
+        "icon": "🍰"
+      },
+      {
+        "id": "i6",
+        "name": "Dough Hook",
+        "icon": "🪝"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r2",
+    "time": "t3",
+    "item": "i1",
+    "victim": "Madame Ottoline Fry"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the marzipan mallet was in the Cold Store at 6 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Marzipan Mallet at Marigold Lane Bakery",
+    "intro": "Flour was in the air at Marigold Lane Bakery when the shout came at 6 AM: Madame Ottoline Fry had been found in the Cold Store. Each of the six bakers had a story and a different tool in hand. Mr. Bascombe, the first customer of the day jotted it all down. Whoever held the marzipan mallet was in the Cold Store at 6 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r3",
+        "t": "t2",
+        "n": 2
+      },
+      "speaker": "npc",
+      "speaker_name": "Mr. Bascombe, the first customer of the day",
+      "text": "Exactly 2 people were in the Flour Loft at 5 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hugo Lindqvist",
+      "text": "Clementine was in the same room as whoever carried the marzipan mallet at 5 AM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r3",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hugo Lindqvist",
+      "text": "Clementine was in the Flour Loft at 5 AM."
+    },
+    {
+      "id": "c4",
+      "role": "herring",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Oswin Tully",
+      "text": "Nadia and Matilda were in different rooms at 5 AM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hugo Lindqvist",
+      "text": "Matilda was in the same room as whoever carried the marzipan mallet at 5 AM."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s6",
+        "r": "r4",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Nadia Corbin",
+      "text": "Matilda was in the Front Counter at 4 AM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i5"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hugo Lindqvist",
+      "text": "Matilda carried the cake slicer."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "3b1a5745088b7b5409e42ee2f2bac6a8ec352b3508f2cda57d4c921e2c174f1e",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-15T00:00:00Z"
+  }
+}

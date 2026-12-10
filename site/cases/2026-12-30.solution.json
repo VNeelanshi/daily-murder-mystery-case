@@ -1,0 +1,28 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c2",
+      "c12"
+    ],
+    "s2": [
+      "c8"
+    ],
+    "s3": [
+      "c3"
+    ],
+    "s4": [
+      "c13"
+    ],
+    "s6": [
+      "c5",
+      "c6",
+      "c7",
+      "c9",
+      "c10",
+      "c12",
+      "c14"
+    ]
+  },
+  "reveal": "Dmitri Falk carried the sample vial into the Hydroponics Bay at 10:00. Everyone else’s shift put them in a different module, or holding something else."
+}

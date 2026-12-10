@@ -1,0 +1,278 @@
+{
+  "id": "2027-01-01",
+  "number": 25,
+  "seed": 98818556534866,
+  "difficulty": {
+    "tier": "medium",
+    "score": 19,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Letter Opener at Wrenfield Manor"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Barnaby Quill",
+        "short": "Barnaby",
+        "initials": "BQ",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Gideon Marsh",
+        "short": "Gideon",
+        "initials": "GM",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Priya Thornwood",
+        "short": "Priya",
+        "initials": "PT",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Winifred Ludlow",
+        "short": "Winifred",
+        "initials": "WL",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Isolde Crane",
+        "short": "Isolde",
+        "initials": "IC",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Kitchen",
+        "icon": "🍳"
+      },
+      {
+        "id": "r2",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r3",
+        "name": "Library",
+        "icon": "📚"
+      },
+      {
+        "id": "r4",
+        "name": "Cellar",
+        "icon": "🍷"
+      },
+      {
+        "id": "r5",
+        "name": "Pantry",
+        "icon": "🥫"
+      },
+      {
+        "id": "r6",
+        "name": "Conservatory",
+        "icon": "🌿"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "9 PM"
+      },
+      {
+        "id": "t2",
+        "label": "10 PM"
+      },
+      {
+        "id": "t3",
+        "label": "11 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i2",
+        "name": "Candlestick",
+        "icon": "🕯️"
+      },
+      {
+        "id": "i3",
+        "name": "Wrench",
+        "icon": "🔧"
+      },
+      {
+        "id": "i4",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i5",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i6",
+        "name": "Dagger",
+        "icon": "🗡️"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t1",
+    "item": "i4",
+    "victim": "Lady Pemberlow"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the letter opener was in the Pantry at 9 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Letter Opener at Wrenfield Manor",
+    "intro": "It was meant to be a quiet night at Wrenfield Manor, until Lady Pemberlow was found in the Pantry at 9 PM. The guests all had stories, and each had been carrying a different object. Mrs. Hale, the housekeeper kept careful notes. Whoever held the letter opener was in the Pantry at 9 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Gideon Marsh",
+      "text": "Marisol was not in the Pantry at 10 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i4"
+      },
+      "speaker": "s6",
+      "speaker_name": "Isolde Crane",
+      "text": "Marisol did not carry the letter opener."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i4"
+      },
+      "speaker": "s6",
+      "speaker_name": "Isolde Crane",
+      "text": "Winifred did not carry the letter opener."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r1",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Priya was in the Kitchen at 10 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i5"
+      },
+      "speaker": "s3",
+      "speaker_name": "Priya Thornwood",
+      "text": "Barnaby carried the poison vial."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r3",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Marisol Kade",
+      "text": "Winifred was not in the Library at 9 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r1",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Isolde was not in the Kitchen at 10 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Gideon and Isolde were together at 10 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i4",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Marisol Kade",
+      "text": "Priya was in the same room as whoever carried the letter opener at 10 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "cfcce89bb9c4575c3625c2183a3cdcc567985e4e3bba9e64468585f2b4b08c9f",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-01T00:00:00Z"
+  }
+}

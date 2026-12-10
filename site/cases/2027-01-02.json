@@ -1,0 +1,305 @@
+{
+  "id": "2027-01-02",
+  "number": 26,
+  "seed": 260636015699774,
+  "difficulty": {
+    "tier": "medium",
+    "score": 19,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Brass Telescope at Seabright Aurora"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Calla Brightwater",
+        "short": "Calla",
+        "initials": "CB",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Beatrix Coyle",
+        "short": "Beatrix",
+        "initials": "BC",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Seraphina Dole",
+        "short": "Seraphina",
+        "initials": "SD",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r2",
+        "name": "Promenade Deck",
+        "icon": "🌊"
+      },
+      {
+        "id": "r3",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r4",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r5",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      },
+      {
+        "id": "r6",
+        "name": "Engine Room",
+        "icon": "⚙️"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Signal Lamp",
+        "icon": "🔦"
+      },
+      {
+        "id": "i2",
+        "name": "Cargo Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i3",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      },
+      {
+        "id": "i4",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      },
+      {
+        "id": "i5",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i6",
+        "name": "Deck Mallet",
+        "icon": "🔨"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t1",
+    "item": "i5",
+    "victim": "Captain Orrin Pell"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the brass telescope was in the Observation Deck at 7 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Brass Telescope at Seabright Aurora",
+    "intro": "A hush fell over the Seabright Aurora at 7 PM, when Captain Orrin Pell was discovered in the Observation Deck. Six passengers had been moving about the ship, each carrying something different. Purser Odell, at the front desk noted down what everyone told them. Somebody was holding the brass telescope in the Observation Deck at 7 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Imogen was not in the Observation Deck at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r5",
+        "t": "t3",
+        "n": 1
+      },
+      "speaker": "npc",
+      "speaker_name": "Purser Odell, at the front desk",
+      "text": "Exactly 1 person were in the Observation Deck at 9 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Calla Brightwater",
+      "text": "Seraphina was in the same room as whoever carried the brass telescope at 9 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r3",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Rupert was in the Cabin Corridor at 7 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i2",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Rupert was in the same room as whoever carried the cargo hook at 9 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r6",
+        "t": "t3",
+        "n": 3
+      },
+      "speaker": "npc",
+      "speaker_name": "Purser Odell, at the front desk",
+      "text": "Exactly 3 people were in the Engine Room at 9 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Calla Brightwater",
+      "text": "Seraphina and Ferris were in different rooms at 9 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Imogen Vale",
+      "text": "Calla carried the cargo hook."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s2",
+        "r": "r5",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Imogen Vale",
+      "text": "Beatrix was in the Observation Deck at 9 PM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s4",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Rupert and Ferris were in different rooms at 9 PM."
+    },
+    {
+      "id": "c11",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i4"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Rupert did not carry the flare gun."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "cfcce89bb9c4575c3625c2183a3cdcc567985e4e3bba9e64468585f2b4b08c9f",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-02T00:00:00Z"
+  }
+}

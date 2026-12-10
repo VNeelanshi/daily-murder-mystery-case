@@ -1,0 +1,33 @@
+{
+  "culprit": "s4",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c5"
+    ],
+    "s2": [
+      "c1",
+      "c2",
+      "c3",
+      "c5"
+    ],
+    "s3": [
+      "c1",
+      "c2",
+      "c3",
+      "c5"
+    ],
+    "s5": [
+      "c1",
+      "c2",
+      "c3",
+      "c5"
+    ],
+    "s6": [
+      "c7"
+    ]
+  },
+  "reveal": "Clementine Ashby carried the marzipan mallet into the Cold Store at 6 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

@@ -1,0 +1,28 @@
+{
+  "culprit": "s4",
+  "eliminations": {
+    "s1": [
+      "c12"
+    ],
+    "s2": [
+      "c4",
+      "c5"
+    ],
+    "s3": [
+      "c2",
+      "c6",
+      "c7"
+    ],
+    "s5": [
+      "c1"
+    ],
+    "s6": [
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ]
+  },
+  "reveal": "Clementine Ashby carried the bread knife into the Cold Store at 6 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

@@ -1,0 +1,49 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9"
+    ],
+    "s3": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9"
+    ],
+    "s4": [
+      "c6"
+    ],
+    "s5": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9"
+    ],
+    "s6": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c9"
+    ]
+  },
+  "reveal": "Odalys Quince carried the pressure gauge into the Laboratory at 09:00. Everyone else’s shift put them in a different module, or holding something else."
+}

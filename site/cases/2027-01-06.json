@@ -1,0 +1,304 @@
+{
+  "id": "2027-01-06",
+  "number": 30,
+  "seed": 200921799653547,
+  "difficulty": {
+    "tier": "medium",
+    "score": 19,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Dough Hook at Marigold Lane Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Juniper Bloom",
+        "short": "Juniper",
+        "initials": "JB",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Rosalind Pike",
+        "short": "Rosalind",
+        "initials": "RP",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Matilda Hargrove",
+        "short": "Matilda",
+        "initials": "MH",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Felix Marchetti",
+        "short": "Felix",
+        "initials": "FM",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Front Counter",
+        "icon": "🧁"
+      },
+      {
+        "id": "r2",
+        "name": "Loading Dock",
+        "icon": "🚚"
+      },
+      {
+        "id": "r3",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      },
+      {
+        "id": "r4",
+        "name": "Back Office",
+        "icon": "🗂️"
+      },
+      {
+        "id": "r5",
+        "name": "Cafe Corner",
+        "icon": "☕"
+      },
+      {
+        "id": "r6",
+        "name": "Proving Room",
+        "icon": "🍞"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "4 AM"
+      },
+      {
+        "id": "t2",
+        "label": "5 AM"
+      },
+      {
+        "id": "t3",
+        "label": "6 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      },
+      {
+        "id": "i2",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      },
+      {
+        "id": "i3",
+        "name": "Whisk",
+        "icon": "🥄"
+      },
+      {
+        "id": "i4",
+        "name": "Piping Bag",
+        "icon": "🎂"
+      },
+      {
+        "id": "i5",
+        "name": "Dough Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i6",
+        "name": "Cake Slicer",
+        "icon": "🍰"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r1",
+    "time": "t1",
+    "item": "i5",
+    "victim": "Master Baker Gaspard Lorne"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the dough hook was in the Front Counter at 4 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Dough Hook at Marigold Lane Bakery",
+    "intro": "Flour was in the air at Marigold Lane Bakery when the shout came at 4 AM: Master Baker Gaspard Lorne had been found in the Front Counter. Each of the six bakers had a story and a different tool in hand. Mr. Bascombe, the first customer of the day jotted it all down. Whoever held the dough hook was in the Front Counter at 4 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s3",
+        "r": "r4",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Rosalind was not in the Back Office at 4 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i5",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine was in the same room as whoever carried the dough hook at 4 AM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i6",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda was in the same room as whoever carried the cake slicer at 4 AM."
+    },
+    {
+      "id": "c4",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r2",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Juniper was not in the Loading Dock at 4 AM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Felix carried the whisk."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Rosalind and Matilda were in different rooms at 4 AM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juniper Bloom",
+      "text": "Rosalind and Felix were in different rooms at 4 AM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Clementine and Matilda were in different rooms at 4 AM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine and Felix were together at 4 AM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Nadia carried the rolling pin."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i6"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda did not carry the cake slicer."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-06T00:00:00Z"
+  }
+}

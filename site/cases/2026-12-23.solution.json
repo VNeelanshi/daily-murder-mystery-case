@@ -1,0 +1,41 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s3": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s4": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s5": [
+      "c1",
+      "c2",
+      "c3",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s6": [
+      "c2"
+    ]
+  },
+  "reveal": "Hector Brandt carried the spanner into the Hydroponics Bay at 09:00. Everyone else’s shift put them in a different module, or holding something else."
+}

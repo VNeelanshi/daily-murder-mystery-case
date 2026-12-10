@@ -1,0 +1,304 @@
+{
+  "id": "2027-01-04",
+  "number": 28,
+  "seed": 56420749433048,
+  "difficulty": {
+    "tier": "medium",
+    "score": 20,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Oven Peel at Golden Crumb Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Juniper Bloom",
+        "short": "Juniper",
+        "initials": "JB",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Rosalind Pike",
+        "short": "Rosalind",
+        "initials": "RP",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Oswin Tully",
+        "short": "Oswin",
+        "initials": "OT",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Felix Marchetti",
+        "short": "Felix",
+        "initials": "FM",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Front Counter",
+        "icon": "🧁"
+      },
+      {
+        "id": "r2",
+        "name": "Back Office",
+        "icon": "🗂️"
+      },
+      {
+        "id": "r3",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      },
+      {
+        "id": "r4",
+        "name": "Cold Store",
+        "icon": "🧊"
+      },
+      {
+        "id": "r5",
+        "name": "Cafe Corner",
+        "icon": "☕"
+      },
+      {
+        "id": "r6",
+        "name": "Loading Dock",
+        "icon": "🚚"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "5 AM"
+      },
+      {
+        "id": "t2",
+        "label": "6 AM"
+      },
+      {
+        "id": "t3",
+        "label": "7 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Whisk",
+        "icon": "🥄"
+      },
+      {
+        "id": "i2",
+        "name": "Dough Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i3",
+        "name": "Bread Knife",
+        "icon": "🔪"
+      },
+      {
+        "id": "i4",
+        "name": "Cake Slicer",
+        "icon": "🍰"
+      },
+      {
+        "id": "i5",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      },
+      {
+        "id": "i6",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r2",
+    "time": "t3",
+    "item": "i6",
+    "victim": "Master Baker Gaspard Lorne"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the oven peel was in the Back Office at 7 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Oven Peel at Golden Crumb Bakery",
+    "intro": "Flour was in the air at Golden Crumb Bakery when the shout came at 7 AM: Master Baker Gaspard Lorne had been found in the Back Office. Each of the six bakers had a story and a different tool in hand. Mrs. Tilbury, the delivery driver jotted it all down. Whoever held the oven peel was in the Back Office at 7 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s3",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juniper Bloom",
+      "text": "Clementine and Nadia were together at 7 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Rosalind did not carry the whisk."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s3",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine and Nadia were in different rooms at 5 AM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i1",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Clementine Ashby",
+      "text": "Nadia was in the same room as whoever carried the whisk at 5 AM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Oswin Tully",
+      "text": "Nadia was in the same room as whoever carried the whisk at 6 AM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s3",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Felix Marchetti",
+      "text": "Juniper and Nadia were in different rooms at 6 AM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s2",
+        "r": "r4",
+        "t": "t3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Rosalind Pike",
+      "text": "Juniper was in the Cold Store at 7 AM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s5",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Rosalind Pike",
+      "text": "Nadia and Oswin were in different rooms at 6 AM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r1",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Felix Marchetti",
+      "text": "Rosalind was in the Front Counter at 7 AM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i6"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juniper Bloom",
+      "text": "Oswin did not carry the oven peel."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Rosalind Pike",
+      "text": "Felix carried the dough hook."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-04T00:00:00Z"
+  }
+}

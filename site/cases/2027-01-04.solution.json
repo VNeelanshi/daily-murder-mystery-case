@@ -1,0 +1,27 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c7"
+    ],
+    "s3": [
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c8",
+      "c11"
+    ],
+    "s4": [
+      "c9"
+    ],
+    "s5": [
+      "c10"
+    ],
+    "s6": [
+      "c11"
+    ]
+  },
+  "reveal": "Clementine Ashby carried the oven peel into the Back Office at 7 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

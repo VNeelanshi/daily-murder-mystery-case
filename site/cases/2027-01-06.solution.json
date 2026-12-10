@@ -1,0 +1,29 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c3",
+      "c5",
+      "c6",
+      "c8",
+      "c10",
+      "c11"
+    ],
+    "s3": [
+      "c2",
+      "c7",
+      "c9"
+    ],
+    "s4": [
+      "c2",
+      "c8"
+    ],
+    "s5": [
+      "c10"
+    ],
+    "s6": [
+      "c5"
+    ]
+  },
+  "reveal": "Clementine Ashby carried the dough hook into the Front Counter at 4 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

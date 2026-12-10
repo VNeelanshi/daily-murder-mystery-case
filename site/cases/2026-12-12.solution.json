@@ -1,0 +1,42 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c10"
+    ],
+    "s3": [
+      "c1",
+      "c4",
+      "c7"
+    ],
+    "s4": [
+      "c1",
+      "c2",
+      "c3",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c10"
+    ],
+    "s5": [
+      "c4",
+      "c7",
+      "c10"
+    ],
+    "s6": [
+      "c4",
+      "c5",
+      "c7"
+    ]
+  },
+  "reveal": "Perrin Strand carried the hull patch kit into the Airlock at 07:00. Everyone else’s shift put them in a different module, or holding something else."
+}

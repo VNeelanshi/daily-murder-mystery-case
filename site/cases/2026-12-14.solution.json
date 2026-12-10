@@ -1,0 +1,33 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c6",
+      "c7"
+    ],
+    "s2": [
+      "c1",
+      "c5",
+      "c8",
+      "c9",
+      "c11"
+    ],
+    "s3": [
+      "c1",
+      "c5",
+      "c8",
+      "c9",
+      "c11"
+    ],
+    "s4": [
+      "c12"
+    ],
+    "s6": [
+      "c2",
+      "c4",
+      "c7",
+      "c13"
+    ]
+  },
+  "reveal": "Perrin Strand carried the oxygen canister into the Cargo Bay at 10:00. Everyone else’s shift put them in a different module, or holding something else."
+}

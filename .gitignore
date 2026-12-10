@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+node_modules/
 .pytest_tmp/
 .pytest_tmp_slow/
 .ruff_cache/

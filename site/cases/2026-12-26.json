@@ -1,0 +1,264 @@
+{
+  "id": "2026-12-26",
+  "number": 19,
+  "seed": 135975968173502,
+  "difficulty": {
+    "tier": "easy",
+    "score": 11,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Marzipan Mallet at Marigold Lane Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Oswin Tully",
+        "short": "Oswin",
+        "initials": "OT",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Matilda Hargrove",
+        "short": "Matilda",
+        "initials": "MH",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Rosalind Pike",
+        "short": "Rosalind",
+        "initials": "RP",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Hugo Lindqvist",
+        "short": "Hugo",
+        "initials": "HL",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Back Office",
+        "icon": "🗂️"
+      },
+      {
+        "id": "r2",
+        "name": "Cold Store",
+        "icon": "🧊"
+      },
+      {
+        "id": "r3",
+        "name": "Proving Room",
+        "icon": "🍞"
+      },
+      {
+        "id": "r4",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      },
+      {
+        "id": "r5",
+        "name": "Cafe Corner",
+        "icon": "☕"
+      },
+      {
+        "id": "r6",
+        "name": "Front Counter",
+        "icon": "🧁"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "6 AM"
+      },
+      {
+        "id": "t2",
+        "label": "7 AM"
+      },
+      {
+        "id": "t3",
+        "label": "8 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      },
+      {
+        "id": "i2",
+        "name": "Marzipan Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i3",
+        "name": "Cake Slicer",
+        "icon": "🍰"
+      },
+      {
+        "id": "i4",
+        "name": "Piping Bag",
+        "icon": "🎂"
+      },
+      {
+        "id": "i5",
+        "name": "Dough Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i6",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r4",
+    "time": "t3",
+    "item": "i2",
+    "victim": "Master Baker Gaspard Lorne"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the marzipan mallet was in the Pastry Station at 8 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Marzipan Mallet at Marigold Lane Bakery",
+    "intro": "The ovens at Marigold Lane Bakery were warming up when Master Baker Gaspard Lorne was found in the Pastry Station at 8 AM. Six staff had been darting about before dawn, each carrying something different. Mr. Bascombe, the first customer of the day listened to everyone. Somebody was holding the marzipan mallet in the Pastry Station at 8 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda and Hugo were together at 8 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i4"
+      },
+      "speaker": "s6",
+      "speaker_name": "Clementine Ashby",
+      "text": "Rosalind carried the piping bag."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i5"
+      },
+      "speaker": "s6",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda carried the dough hook."
+    },
+    {
+      "id": "c4",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r5",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Matilda was not in the Cafe Corner at 6 AM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s1",
+        "r": "r2",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Oswin was in the Cold Store at 8 AM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Clementine Ashby",
+      "text": "Nadia did not carry the marzipan mallet."
+    },
+    {
+      "id": "c7",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Nadia Corbin",
+      "text": "Hugo was not in the Cafe Corner at 7 AM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s6",
+        "i": "i2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rosalind Pike",
+      "text": "Clementine did not carry the marzipan mallet."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-26T00:00:00Z"
+  }
+}

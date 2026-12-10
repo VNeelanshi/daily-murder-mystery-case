@@ -1,0 +1,280 @@
+{
+  "id": "2027-01-03",
+  "number": 27,
+  "seed": 210781721253502,
+  "difficulty": {
+    "tier": "medium",
+    "score": 18,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "station",
+    "title": "The Plasma Torch at Vesper Platform"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Ilse Kroner",
+        "short": "Ilse",
+        "initials": "IK",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Juno Valdris",
+        "short": "Juno",
+        "initials": "JV",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Mirela Voss",
+        "short": "Mirela",
+        "initials": "MV",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Tavish Orlin",
+        "short": "Tavish",
+        "initials": "TO",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Odalys Quince",
+        "short": "Odalys",
+        "initials": "OQ",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Dmitri Falk",
+        "short": "Dmitri",
+        "initials": "DF",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Laboratory",
+        "icon": "🧬"
+      },
+      {
+        "id": "r2",
+        "name": "Cargo Bay",
+        "icon": "📦"
+      },
+      {
+        "id": "r3",
+        "name": "Med Bay",
+        "icon": "🩺"
+      },
+      {
+        "id": "r4",
+        "name": "Hydroponics Bay",
+        "icon": "🌱"
+      },
+      {
+        "id": "r5",
+        "name": "Command Deck",
+        "icon": "🛰️"
+      },
+      {
+        "id": "r6",
+        "name": "Mess Hall",
+        "icon": "🍽️"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "09:00"
+      },
+      {
+        "id": "t2",
+        "label": "10:00"
+      },
+      {
+        "id": "t3",
+        "label": "11:00"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Sample Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i2",
+        "name": "Data Slate",
+        "icon": "📱"
+      },
+      {
+        "id": "i3",
+        "name": "Oxygen Canister",
+        "icon": "🫧"
+      },
+      {
+        "id": "i4",
+        "name": "Pressure Gauge",
+        "icon": "⏲️"
+      },
+      {
+        "id": "i5",
+        "name": "Plasma Torch",
+        "icon": "🔥"
+      },
+      {
+        "id": "i6",
+        "name": "Cable Cutter",
+        "icon": "✂️"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r6",
+    "time": "t2",
+    "item": "i5",
+    "victim": "Commander Thessaly Rhode"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the plasma torch was in the Mess Hall at 10:00.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Plasma Torch at Vesper Platform",
+    "intro": "Life aboard Vesper Platform is usually dull, so the news hit hard at 10:00: Commander Thessaly Rhode had been found in the Mess Hall. The crew each had an account and a different tool or object. Archivist Perl, who logs every door wrote it all down. Whoever held the plasma torch was in the Mess Hall at 10:00. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Dmitri was in the same room as whoever carried the sample vial at 10:00."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i1",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Dmitri Falk",
+      "text": "Mirela was in the same room as whoever carried the sample vial at 11:00."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r6",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Dmitri Falk",
+      "text": "Juno was not in the Mess Hall at 10:00."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Mirela and Dmitri were in different rooms at 11:00."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r6",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juno Valdris",
+      "text": "Tavish was not in the Mess Hall at 10:00."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Dmitri Falk",
+      "text": "Mirela was in the Hydroponics Bay at 10:00."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i5",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Ilse Kroner",
+      "text": "Dmitri was in the same room as whoever carried the plasma torch at 10:00."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i4"
+      },
+      "speaker": "s4",
+      "speaker_name": "Tavish Orlin",
+      "text": "Odalys carried the pressure gauge."
+    },
+    {
+      "id": "c9",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s6",
+        "r": "r6",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juno Valdris",
+      "text": "Dmitri was in the Mess Hall at 10:00."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "e1ad5b61fbb75cb27a6ec1ee64e26a83b1b1b2632888abb42e061d7b82bc2b49",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-03T00:00:00Z"
+  }
+}

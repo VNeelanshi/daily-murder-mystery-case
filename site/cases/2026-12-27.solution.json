@@ -1,0 +1,22 @@
+{
+  "culprit": "s4",
+  "eliminations": {
+    "s1": [
+      "c4"
+    ],
+    "s2": [
+      "c9"
+    ],
+    "s3": [
+      "c7"
+    ],
+    "s5": [
+      "c2",
+      "c3"
+    ],
+    "s6": [
+      "c5"
+    ]
+  },
+  "reveal": "Hector Brandt carried the pressure gauge into the Med Bay at 08:00. Everyone else’s shift put them in a different module, or holding something else."
+}

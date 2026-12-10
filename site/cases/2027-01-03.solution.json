@@ -1,0 +1,28 @@
+{
+  "culprit": "s6",
+  "eliminations": {
+    "s1": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s2": [
+      "c3"
+    ],
+    "s3": [
+      "c6"
+    ],
+    "s4": [
+      "c5"
+    ],
+    "s5": [
+      "c8"
+    ]
+  },
+  "reveal": "Dmitri Falk carried the plasma torch into the Mess Hall at 10:00. Everyone else’s shift put them in a different module, or holding something else."
+}

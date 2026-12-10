@@ -1,0 +1,279 @@
+{
+  "id": "2026-12-22",
+  "number": 15,
+  "seed": 243787068355403,
+  "difficulty": {
+    "tier": "medium",
+    "score": 18,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "station",
+    "title": "The Data Slate at Halcyon Ring"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Perrin Strand",
+        "short": "Perrin",
+        "initials": "PS",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Juno Valdris",
+        "short": "Juno",
+        "initials": "JV",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Ilse Kroner",
+        "short": "Ilse",
+        "initials": "IK",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Mirela Voss",
+        "short": "Mirela",
+        "initials": "MV",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Hector Brandt",
+        "short": "Hector",
+        "initials": "HB",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Odalys Quince",
+        "short": "Odalys",
+        "initials": "OQ",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Airlock",
+        "icon": "🚪"
+      },
+      {
+        "id": "r2",
+        "name": "Command Deck",
+        "icon": "🛰️"
+      },
+      {
+        "id": "r3",
+        "name": "Cargo Bay",
+        "icon": "📦"
+      },
+      {
+        "id": "r4",
+        "name": "Laboratory",
+        "icon": "🧬"
+      },
+      {
+        "id": "r5",
+        "name": "Engine Core",
+        "icon": "⚙️"
+      },
+      {
+        "id": "r6",
+        "name": "Hydroponics Bay",
+        "icon": "🌱"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "09:00"
+      },
+      {
+        "id": "t2",
+        "label": "10:00"
+      },
+      {
+        "id": "t3",
+        "label": "11:00"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Cable Cutter",
+        "icon": "✂️"
+      },
+      {
+        "id": "i2",
+        "name": "Sample Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i3",
+        "name": "Pressure Gauge",
+        "icon": "⏲️"
+      },
+      {
+        "id": "i4",
+        "name": "Spanner",
+        "icon": "🔧"
+      },
+      {
+        "id": "i5",
+        "name": "Plasma Torch",
+        "icon": "🔥"
+      },
+      {
+        "id": "i6",
+        "name": "Data Slate",
+        "icon": "📱"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r3",
+    "time": "t3",
+    "item": "i6",
+    "victim": "Director Halvorsen"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the data slate was in the Cargo Bay at 11:00.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Data Slate at Halcyon Ring",
+    "intro": "Alarms stayed silent aboard Halcyon Ring, but at 11:00 Director Halvorsen was found in the Cargo Bay. Six crew members had been drifting between modules, each carrying something different. Quartermaster Bell, the station steward gathered their accounts. Somebody was holding the data slate in the Cargo Bay at 11:00. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i3",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juno Valdris",
+      "text": "Mirela was in the same room as whoever carried the pressure gauge at 10:00."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juno Valdris",
+      "text": "Hector was in the same room as whoever carried the cable cutter at 10:00."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r3",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Ilse Kroner",
+      "text": "Mirela was not in the Cargo Bay at 11:00."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i5",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Perrin Strand",
+      "text": "Odalys was in the same room as whoever carried the plasma torch at 10:00."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Hector Brandt",
+      "text": "Ilse carried the sample vial."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Juno Valdris",
+      "text": "Mirela was in the same room as whoever carried the plasma torch at 11:00."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i4"
+      },
+      "speaker": "s3",
+      "speaker_name": "Ilse Kroner",
+      "text": "Juno carried the spanner."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s5",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Ilse Kroner",
+      "text": "Perrin and Hector were in different rooms at 10:00."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s4",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Perrin Strand",
+      "text": "Mirela and Odalys were together at 11:00."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-22T00:00:00Z"
+  }
+}

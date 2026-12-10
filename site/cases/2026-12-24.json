@@ -1,0 +1,253 @@
+{
+  "id": "2026-12-24",
+  "number": 17,
+  "seed": 204451201563880,
+  "difficulty": {
+    "tier": "easy",
+    "score": 11,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Dagger at Ashgrove House"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Gideon Marsh",
+        "short": "Gideon",
+        "initials": "GM",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Barnaby Quill",
+        "short": "Barnaby",
+        "initials": "BQ",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Winifred Ludlow",
+        "short": "Winifred",
+        "initials": "WL",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Cornelius Fenn",
+        "short": "Cornelius",
+        "initials": "CF",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Tobias Sloe",
+        "short": "Tobias",
+        "initials": "TS",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Library",
+        "icon": "📚"
+      },
+      {
+        "id": "r2",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r3",
+        "name": "Kitchen",
+        "icon": "🍳"
+      },
+      {
+        "id": "r4",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r5",
+        "name": "Cellar",
+        "icon": "🍷"
+      },
+      {
+        "id": "r6",
+        "name": "Conservatory",
+        "icon": "🌿"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i2",
+        "name": "Dagger",
+        "icon": "🗡️"
+      },
+      {
+        "id": "i3",
+        "name": "Fire Poker",
+        "icon": "🔥"
+      },
+      {
+        "id": "i4",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i5",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i6",
+        "name": "Wrench",
+        "icon": "🔧"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r1",
+    "time": "t1",
+    "item": "i2",
+    "victim": "Lord Ashworth"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the dagger was in the Library at 7 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Dagger at Ashgrove House",
+    "intro": "It was meant to be a quiet night at Ashgrove House, until Lord Ashworth was found in the Library at 7 PM. The guests all had stories, and each had been carrying a different object. Mrs. Hale, the housekeeper kept careful notes. Whoever held the dagger was in the Library at 7 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "COUNT",
+      "args": {
+        "r": "r5",
+        "t": "t2",
+        "n": 1
+      },
+      "speaker": "npc",
+      "speaker_name": "Mrs. Hale, the housekeeper",
+      "text": "Exactly 1 person were in the Cellar at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "herring",
+      "type": "COUNT",
+      "args": {
+        "r": "r4",
+        "t": "t2",
+        "n": 0
+      },
+      "speaker": "npc",
+      "speaker_name": "Mrs. Hale, the housekeeper",
+      "text": "No one was in the Ballroom at 8 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r5",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Tobias Sloe",
+      "text": "Winifred was in the Cellar at 7 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r1",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Cornelius Fenn",
+      "text": "Tobias was not in the Library at 7 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r1",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Tobias Sloe",
+      "text": "Barnaby was not in the Library at 7 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Tobias Sloe",
+      "text": "Marisol did not carry the dagger."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Cornelius did not carry the dagger."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-24T00:00:00Z"
+  }
+}

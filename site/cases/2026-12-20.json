@@ -1,0 +1,306 @@
+{
+  "id": "2026-12-20",
+  "number": 13,
+  "seed": 68777656770438,
+  "difficulty": {
+    "tier": "medium",
+    "score": 20,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "manor",
+    "title": "The Candlestick at Wrenfield Manor"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Marisol Kade",
+        "short": "Marisol",
+        "initials": "MK",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Cornelius Fenn",
+        "short": "Cornelius",
+        "initials": "CF",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Tobias Sloe",
+        "short": "Tobias",
+        "initials": "TS",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Winifred Ludlow",
+        "short": "Winifred",
+        "initials": "WL",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Isolde Crane",
+        "short": "Isolde",
+        "initials": "IC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Odette Vance",
+        "short": "Odette",
+        "initials": "OV",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Conservatory",
+        "icon": "🌿"
+      },
+      {
+        "id": "r2",
+        "name": "Cellar",
+        "icon": "🍷"
+      },
+      {
+        "id": "r3",
+        "name": "Study",
+        "icon": "🖋️"
+      },
+      {
+        "id": "r4",
+        "name": "Ballroom",
+        "icon": "💃"
+      },
+      {
+        "id": "r5",
+        "name": "Kitchen",
+        "icon": "🍳"
+      },
+      {
+        "id": "r6",
+        "name": "Pantry",
+        "icon": "🥫"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Letter Opener",
+        "icon": "✉️"
+      },
+      {
+        "id": "i2",
+        "name": "Dagger",
+        "icon": "🗡️"
+      },
+      {
+        "id": "i3",
+        "name": "Rope",
+        "icon": "🪢"
+      },
+      {
+        "id": "i4",
+        "name": "Lead Pipe",
+        "icon": "🔩"
+      },
+      {
+        "id": "i5",
+        "name": "Candlestick",
+        "icon": "🕯️"
+      },
+      {
+        "id": "i6",
+        "name": "Poison Vial",
+        "icon": "🧪"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r6",
+    "time": "t3",
+    "item": "i5",
+    "victim": "Lord Ashworth"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the candlestick was in the Pantry at 10 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Candlestick at Wrenfield Manor",
+    "intro": "It was meant to be a quiet night at Wrenfield Manor, until Lord Ashworth was found in the Pantry at 10 PM. The guests all had stories, and each had been carrying a different object. Mr. Pettigrew, the butler kept careful notes. Whoever held the candlestick was in the Pantry at 10 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r5",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Winifred Ludlow",
+      "text": "Isolde was not in the Kitchen at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i5",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Odette Vance",
+      "text": "Marisol was in the same room as whoever carried the candlestick at 8 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s6",
+        "r": "r2",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Marisol Kade",
+      "text": "Odette was in the Cellar at 10 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Isolde Crane",
+      "text": "Marisol was in the same room as whoever carried the candlestick at 10 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r1",
+        "t": "t3",
+        "n": 2
+      },
+      "speaker": "npc",
+      "speaker_name": "Mr. Pettigrew, the butler",
+      "text": "Exactly 2 people were in the Conservatory at 10 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Tobias Sloe",
+      "text": "Cornelius and Isolde were together at 10 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r3",
+        "t": "t3",
+        "n": 1
+      },
+      "speaker": "npc",
+      "speaker_name": "Mr. Pettigrew, the butler",
+      "text": "Exactly 1 person were in the Study at 10 PM."
+    },
+    {
+      "id": "c8",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s3",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Marisol Kade",
+      "text": "Tobias was not in the Ballroom at 9 PM."
+    },
+    {
+      "id": "c9",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r6",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Isolde Crane",
+      "text": "Winifred was in the Pantry at 10 PM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Tobias Sloe",
+      "text": "Marisol and Winifred were in different rooms at 8 PM."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i5"
+      },
+      "speaker": "s5",
+      "speaker_name": "Isolde Crane",
+      "text": "Tobias did not carry the candlestick."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2026-12-20T00:00:00Z"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "culprit": "s3",
+  "eliminations": {
+    "s1": [
+      "c8"
+    ],
+    "s2": [
+      "c2",
+      "c3",
+      "c9"
+    ],
+    "s4": [
+      "c4"
+    ],
+    "s5": [
+      "c3",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+    ],
+    "s6": [
+      "c3",
+      "c7"
+    ]
+  },
+  "reveal": "Seraphina Dole carried the brass telescope into the Observation Deck at 7 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

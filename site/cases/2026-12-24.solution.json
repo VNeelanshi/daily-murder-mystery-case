@@ -1,0 +1,21 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c5"
+    ],
+    "s3": [
+      "c3"
+    ],
+    "s4": [
+      "c6"
+    ],
+    "s5": [
+      "c7"
+    ],
+    "s6": [
+      "c4"
+    ]
+  },
+  "reveal": "Gideon Marsh carried the dagger into the Library at 7 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

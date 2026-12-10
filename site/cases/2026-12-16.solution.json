@@ -1,0 +1,24 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c5"
+    ],
+    "s2": [
+      "c2",
+      "c7"
+    ],
+    "s3": [
+      "c4"
+    ],
+    "s4": [
+      "c1",
+      "c8"
+    ],
+    "s6": [
+      "c7",
+      "c9"
+    ]
+  },
+  "reveal": "Priya Thornwood carried the letter opener into the Cellar at 8 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

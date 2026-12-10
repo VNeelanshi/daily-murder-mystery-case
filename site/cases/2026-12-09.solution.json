@@ -1,0 +1,26 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c9"
+    ],
+    "s3": [
+      "c2",
+      "c4",
+      "c10"
+    ],
+    "s4": [
+      "c6",
+      "c9"
+    ],
+    "s5": [
+      "c1"
+    ],
+    "s6": [
+      "c1",
+      "c3",
+      "c11"
+    ]
+  },
+  "reveal": "Lysander Pryce carried the anchor chain into the Observation Deck at 8 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

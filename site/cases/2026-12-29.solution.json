@@ -1,0 +1,29 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c8"
+    ],
+    "s3": [
+      "c7",
+      "c11"
+    ],
+    "s4": [
+      "c7"
+    ],
+    "s5": [
+      "c10"
+    ],
+    "s6": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c7",
+      "c10",
+      "c11",
+      "c12"
+    ]
+  },
+  "reveal": "Cornelius Fenn carried the letter opener into the Pantry at 11 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

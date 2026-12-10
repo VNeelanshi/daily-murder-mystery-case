@@ -1,0 +1,26 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c7"
+    ],
+    "s2": [
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c7"
+    ],
+    "s3": [
+      "c1",
+      "c8"
+    ],
+    "s4": [
+      "c2"
+    ],
+    "s6": [
+      "c5"
+    ]
+  },
+  "reveal": "Winifred Ludlow carried the wrench into the Cellar at 9 PM. Everyone else’s evening put them in a different room, or holding something else."
+}
