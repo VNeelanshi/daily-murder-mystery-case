@@ -246,6 +246,33 @@ dialog.sheet { margin: auto auto 0; border-radius: 22px 22px 0 0; width: min(560
 .dlg ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .row-end { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
+/* ---------- ceremony and earlier cases ---------- */
+#archiveBtn { min-height: 44px; min-width: 44px; justify-content: center; }
+.ceremony .dlg { text-align: center; justify-items: center; }
+.ceremony .row-end { justify-content: center; }
+.kicker { font: 800 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+/* The resting state is the broken seal; the animation only plays the break, so turning it off
+   (reduced motion) leaves a finished, static picture. */
+.seal { position: relative; width: 96px; height: 96px; margin: 4px auto 0; }
+.seal-half { position: absolute; top: 0; width: 48px; height: 96px; background: var(--red); }
+.seal-left { left: 0; border-radius: 48px 0 0 48px; transform: translateX(-10px) rotate(-9deg); animation: sealLeft .9s .45s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.seal-right { right: 0; border-radius: 0 48px 48px 0; transform: translateX(10px) rotate(9deg); animation: sealRight .9s .45s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.seal-mark { position: absolute; inset: 0; display: grid; place-items: center; font-size: 38px; animation: sealMark .5s 1.1s ease-out backwards; }
+@keyframes sealLeft { from { transform: none; } }
+@keyframes sealRight { from { transform: none; } }
+@keyframes sealMark { from { opacity: 0; transform: scale(.6); } }
+
+.archive { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 50vh; overflow: auto; }
+.archive a {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
+  min-height: 56px; padding: 8px 12px; color: inherit; text-decoration: none;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 14px;
+}
+.archive a[aria-current="true"] { border-color: var(--teal); background: var(--paper-2); }
+.archive .a-no { font-weight: 800; font-variant-numeric: tabular-nums; }
+.archive .a-meta { color: var(--ink-2); font-size: 14px; }
+.archive .a-state { font-weight: 700; font-size: 14px; }
+
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pick {
   display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px;
@@ -289,5 +316,6 @@ footer.foot a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .tape-track { animation: none; }
   .stamp { animation: none; }
+  .seal-left, .seal-right, .seal-mark { animation: none; }
   .toast { transition: none; }
 }

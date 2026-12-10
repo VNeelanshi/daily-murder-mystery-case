@@ -49,6 +49,8 @@ const root = path.join(__dirname, '..', 'site') + '/';
   ok($$('.tag').length === 10, '10 evidence tags');
   ok($$('#itemsGrid .cell').length === 36, '36 item-grid cells');
   ok($$('#whereGrid .cell').length === 18, '18 whereabouts cells');
+  const unseal = $('[data-action="open-case"]'); // the daily ceremony comes first, when present
+  if (unseal) click(unseal);
   ok($('#howDlg').hasAttribute('open'), 'how-to-play opens on first visit');
   click($('[data-action="close"][data-target="howDlg"]'));
   ok(!$('#howDlg').hasAttribute('open'), 'how-to-play closes');

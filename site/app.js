@@ -89,14 +89,19 @@
   /* ---------- loading ---------- */
   async function loadCase() {
     const today = localDate();
+    // ?case=YYYY-MM-DD picks an earlier case; it only counts if it matches an index entry exactly.
+    const wanted = new URLSearchParams(location.search).get('case');
     try {
       const idx = await (await fetch('cases/index.json', { cache: 'no-cache' })).json();
       const list = [...idx.cases].sort((a, b) => a.date.localeCompare(b.date));
-      let entry = list.find((c) => c.date === today);
+      S.index = list;
+      let entry = wanted ? list.find((c) => c.date === wanted) : null;
+      const chosen = !!entry;
+      if (!entry) entry = list.find((c) => c.date === today);
       let exact = true;
       if (!entry) { exact = false; entry = [...list].reverse().find((c) => c.date <= today) || list[0]; }
       const c = await (await fetch('cases/' + entry.file, { cache: 'no-cache' })).json();
-      return { c, exact, demo: false };
+      return { c, exact, demo: false, chosen };
     } catch (e) {
       if (window.DEMO_CASE) return { c: window.DEMO_CASE.case, exact: false, demo: true };
       throw e;
@@ -251,6 +256,37 @@
   function openDlg(id) { const d = $('#' + id); if (!d.open) d.showModal(); }
   function closeDlg(id) { const d = $('#' + id); if (d.open) d.close(); }
 
+  /* ---------- daily ceremony and earlier cases ---------- */
+  // Shown once per case per browser, for a fresh current-day case only. It never claims the
+  // player was first: nothing here can know that.
+  function ceremonyDue() {
+    return !S.demo && !S.chosen && !S.notToday && S.st.status === 'playing'
+      && !S.st.accusations.length && !S.st.elapsed && !store.get('dc:opened:' + S.case.id);
+  }
+  function afterCeremony() { if (!store.get('dc:seen')) openDlg('howDlg'); else startClock(); }
+  function openCeremony() {
+    $('#openKicker').textContent = `Case No. ${S.case.number}`;
+    openDlg('openDlg');
+  }
+
+  function archiveState(date) {
+    const st = store.get('dc:state:' + date);
+    if (!st) return 'New';
+    if (st.status === 'won') return 'Solved';
+    if (st.status === 'lost') return 'Not solved';
+    return (st.accusations && st.accusations.length) || st.elapsed ? 'In progress' : 'New';
+  }
+  function renderArchive() {
+    const list = [...(S.index || [])].sort((a, b) => b.date.localeCompare(a.date));
+    $('#archiveList').innerHTML = list.length
+      ? list.map((e) => `<li><a href="?case=${esc(e.date)}" data-date="${esc(e.date)}"${e.date === S.case.id ? ' aria-current="true"' : ''}>`
+        + `<span class="a-no">No. ${esc(String(e.number))}</span>`
+        + `<span class="a-meta">${esc(e.date)} · <span role="img" aria-label="Difficulty ${esc(e.tier)}">${pipsStr(e.tier)}</span></span>`
+        + `<span class="a-state">${archiveState(e.date)}</span></a></li>`).join('')
+      : '<li class="notice">Earlier cases show up when this page is served over http(s).</li>';
+  }
+  function openArchive() { renderArchive(); openDlg('archiveDlg'); }
+
   function renderPicks() {
     const tried = new Set(S.st.accusations);
     $('#picks').innerHTML = S.case.entities.suspects.map((s) =>
@@ -285,13 +321,17 @@
   function applyStats(won) {
     const s = S.stats;
     s.played += 1;
+    // An earlier case picked from the list counts as played/won, but must not move the daily streak.
+    const older = S.chosen && S.case.id !== localDate();
     if (won) {
       s.won += 1;
-      s.streak = s.lastWon === prevDay(S.case.id) ? s.streak + 1 : 1;
-      s.best = Math.max(s.best, s.streak);
-      s.lastWon = S.case.id;
+      if (!older) {
+        s.streak = s.lastWon === prevDay(S.case.id) ? s.streak + 1 : 1;
+        s.best = Math.max(s.best, s.streak);
+        s.lastWon = S.case.id;
+      }
       s.dist[S.st.accusations.length] = (s.dist[S.st.accusations.length] || 0) + 1;
-    } else {
+    } else if (!older) {
       s.streak = 0;
     }
     store.set('dc:stats', s);
@@ -400,6 +440,8 @@
     else if (a === 'confirm-accuse') confirmAccuse();
     else if (a === 'open-result') openResult();
     else if (a === 'share') share();
+    else if (a === 'open-case') closeDlg('openDlg');
+    else if (a === 'browse-cases') openArchive();
     else if (a === 'close') {
       closeDlg(el.dataset.target);
       if (el.dataset.target === 'howDlg') { store.set('dc:seen', true); startClock(); }
@@ -407,6 +449,12 @@
   });
   $('#helpBtn').addEventListener('click', () => openDlg('howDlg'));
   $('#howDlg').addEventListener('close', () => { store.set('dc:seen', true); startClock(); });
+  // 'close' also fires for Escape, so every way of dismissing the seal counts as opening the case.
+  $('#openDlg').addEventListener('close', () => {
+    if (!S.case) return;
+    store.set('dc:opened:' + S.case.id, true);
+    afterCeremony();
+  });
 
   document.addEventListener('visibilitychange', () => { if (!S.st) return; if (document.hidden) pauseClock(); else startClock(); });
   window.addEventListener('pagehide', pauseClock);
@@ -422,11 +470,12 @@
       return;
     }
     S.case = loaded.c; S.demo = loaded.demo; S.notToday = !loaded.exact && !loaded.demo;
+    S.chosen = !!loaded.chosen;
     S.st = store.get('dc:state:' + S.case.id) || { used: [], items: {}, where: {}, accusations: [], status: 'playing', elapsed: 0 };
     findCulprit();
     renderAll();
     $('#accuseBtn').dataset.action = S.st.status === 'playing' ? 'open-accuse' : 'open-result';
-    if (!store.get('dc:seen')) openDlg('howDlg'); else startClock();
+    if (ceremonyDue()) openCeremony(); else afterCeremony();
     window.__dailyCase = { S, sha256hex }; // handy for tests and debugging
   }
   init();

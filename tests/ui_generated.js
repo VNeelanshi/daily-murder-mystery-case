@@ -62,6 +62,8 @@ async function playCase(entry) {
   ok($$('.tag').length === kase.clues.length, `${kase.clues.length} evidence tags, got ${$$('.tag').length}`);
   ok($$('#itemsGrid .cell').length === 36, '36 item-grid cells');
   ok($$('#whereGrid .cell').length === 18, '18 whereabouts cells');
+  const unseal = $('[data-action="open-case"]'); // the daily ceremony comes first, when present
+  if (unseal) click(unseal);
   ok($('#howDlg') && $('#howDlg').hasAttribute('open'), 'how-to-play opens on first visit');
   click($('[data-action="close"][data-target="howDlg"]'));
 

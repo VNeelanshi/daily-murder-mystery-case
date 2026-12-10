@@ -20,6 +20,7 @@
       <div class="chips">
         <span class="chip" id="streakChip" title="Win streak">&#128293; <span id="streak">0</span></span>
         <span class="chip" id="timerChip" title="Time on this case">&#9201;&#65039; <span id="timer">0:00</span></span>
+        <button class="chip chip-btn" id="archiveBtn" data-action="browse-cases" aria-label="Earlier cases">&#128193;</button>
         <button class="chip chip-btn" id="helpBtn" aria-label="How to play">?</button>
       </div>
     </header>
@@ -64,6 +65,31 @@
       <button class="btn danger" id="accuseBtn" data-action="open-accuse">Accuse someone</button>
     </div>
   </div>
+
+  <dialog id="openDlg" class="ceremony" aria-labelledby="openTitle">
+    <div class="dlg">
+      <div class="seal" id="openSeal" aria-hidden="true">
+        <span class="seal-mark">&#128270;</span>
+        <span class="seal-half seal-left"></span>
+        <span class="seal-half seal-right"></span>
+      </div>
+      <p class="kicker" id="openKicker"></p>
+      <h2 id="openTitle">A fresh case has landed on your desk</h2>
+      <p id="openBody">Detective, this file has just been unsealed. Read it closely, trust the clues, and take all the time you need.</p>
+      <div class="row-end">
+        <button class="btn quiet" data-action="browse-cases">Earlier cases</button>
+        <button class="btn primary" data-action="open-case" autofocus>Open the case file</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="archiveDlg" class="sheet" aria-labelledby="archiveTitle">
+    <div class="dlg">
+      <h2 id="archiveTitle">Earlier cases</h2>
+      <ul class="archive" id="archiveList"></ul>
+      <div class="row-end"><button class="btn quiet" data-action="close" data-target="archiveDlg">Close</button></div>
+    </div>
+  </dialog>
 
   <dialog id="howDlg" aria-labelledby="howTitle">
     <div class="dlg">
