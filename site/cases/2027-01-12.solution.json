@@ -1,0 +1,33 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c3",
+      "c6",
+      "c8"
+    ],
+    "s2": [
+      "c9"
+    ],
+    "s3": [
+      "c3",
+      "c6"
+    ],
+    "s4": [
+      "c2",
+      "c4",
+      "c7",
+      "c10",
+      "c12",
+      "c13",
+      "c14"
+    ],
+    "s6": [
+      "c3",
+      "c6",
+      "c8",
+      "c11"
+    ]
+  },
+  "reveal": "Ilse Kroner carried the pressure gauge into the Mess Hall at 07:00. Everyone else’s shift put them in a different module, or holding something else."
+}

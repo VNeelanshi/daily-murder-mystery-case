@@ -1,0 +1,281 @@
+{
+  "id": "2027-01-10",
+  "number": 34,
+  "seed": 197103007070494,
+  "difficulty": {
+    "tier": "medium",
+    "score": 16,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Life Ring at Halcyon Drift"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Calla Brightwater",
+        "short": "Calla",
+        "initials": "CB",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Anselm Rudd",
+        "short": "Anselm",
+        "initials": "AR",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Seraphina Dole",
+        "short": "Seraphina",
+        "initials": "SD",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r2",
+        "name": "Engine Room",
+        "icon": "⚙️"
+      },
+      {
+        "id": "r3",
+        "name": "Casino",
+        "icon": "🎰"
+      },
+      {
+        "id": "r4",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r5",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r6",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      },
+      {
+        "id": "i2",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      },
+      {
+        "id": "i3",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i4",
+        "name": "Anchor Chain",
+        "icon": "⛓️"
+      },
+      {
+        "id": "i5",
+        "name": "Signal Lamp",
+        "icon": "🔦"
+      },
+      {
+        "id": "i6",
+        "name": "Life Ring",
+        "icon": "🛟"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t1",
+    "item": "i6",
+    "victim": "Captain Orrin Pell"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the life ring was in the Bridge at 8 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Life Ring at Halcyon Drift",
+    "intro": "The Halcyon Drift was sailing smoothly until 8 PM, when word spread that Captain Orrin Pell had been found in the Bridge. The passengers each had a tale and a different object in hand. Purser Odell, at the front desk kept the record. Whoever held the life ring was in the Bridge at 8 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r5",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Anselm Rudd",
+      "text": "Seraphina was in the Bridge at 8 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s4",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Seraphina and Lysander were in different rooms at 8 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rupert Nash",
+      "text": "Calla and Seraphina were in different rooms at 9 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Lysander Pryce",
+      "text": "Rupert and Ferris were in different rooms at 8 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i6",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Rupert Nash",
+      "text": "Seraphina was in the same room as whoever carried the life ring at 9 PM."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r6",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Calla Brightwater",
+      "text": "Ferris was not in the Observation Deck at 10 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s4",
+        "s2": "s5",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Calla Brightwater",
+      "text": "Seraphina and Ferris were in different rooms at 9 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s4",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Calla Brightwater",
+      "text": "Seraphina and Ferris were together at 8 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s2",
+        "r": "r6",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Lysander Pryce",
+      "text": "Anselm was in the Observation Deck at 8 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "3b1a5745088b7b5409e42ee2f2bac6a8ec352b3508f2cda57d4c921e2c174f1e",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-10T00:00:00Z"
+  }
+}

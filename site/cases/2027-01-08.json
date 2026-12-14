@@ -1,0 +1,304 @@
+{
+  "id": "2027-01-08",
+  "number": 32,
+  "seed": 42975148935320,
+  "difficulty": {
+    "tier": "medium",
+    "score": 19,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Life Ring at Cormorant Star"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Beatrix Coyle",
+        "short": "Beatrix",
+        "initials": "BC",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Seraphina Dole",
+        "short": "Seraphina",
+        "initials": "SD",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      },
+      {
+        "id": "r2",
+        "name": "Galley",
+        "icon": "🍲"
+      },
+      {
+        "id": "r3",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r4",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r5",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r6",
+        "name": "Cargo Hold",
+        "icon": "📦"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "9 PM"
+      },
+      {
+        "id": "t2",
+        "label": "10 PM"
+      },
+      {
+        "id": "t3",
+        "label": "11 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      },
+      {
+        "id": "i2",
+        "name": "Cargo Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i3",
+        "name": "Life Ring",
+        "icon": "🛟"
+      },
+      {
+        "id": "i4",
+        "name": "Anchor Chain",
+        "icon": "⛓️"
+      },
+      {
+        "id": "i5",
+        "name": "Deck Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i6",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r4",
+    "time": "t3",
+    "item": "i3",
+    "victim": "Captain Orrin Pell"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the life ring was in the Captain's Lounge at 11 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Life Ring at Cormorant Star",
+    "intro": "A hush fell over the Cormorant Star at 11 PM, when Captain Orrin Pell was discovered in the Captain's Lounge. Six passengers had been moving about the ship, each carrying something different. Steward Mabry, who ran the evening service noted down what everyone told them. Somebody was holding the life ring in the Captain's Lounge at 11 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s1",
+        "i": "i6"
+      },
+      "speaker": "s6",
+      "speaker_name": "Imogen Vale",
+      "text": "Rupert carried the boat hook."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s5",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Ferris and Imogen were in different rooms at 11 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i4"
+      },
+      "speaker": "s1",
+      "speaker_name": "Rupert Nash",
+      "text": "Seraphina carried the anchor chain."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i1",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Rupert was in the same room as whoever carried the flare gun at 11 PM."
+    },
+    {
+      "id": "c5",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s5",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Lysander Pryce",
+      "text": "Ferris was in the Captain's Lounge at 10 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Beatrix and Imogen were in different rooms at 11 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Rupert Nash",
+      "text": "Beatrix and Ferris were in different rooms at 11 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i2",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Imogen Vale",
+      "text": "Rupert was in the same room as whoever carried the cargo hook at 11 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s4",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Lysander and Imogen were together at 11 PM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Ferris did not carry the life ring."
+    },
+    {
+      "id": "c11",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r6",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Beatrix was not in the Cargo Hold at 9 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "601ec0b85b17096436304ea5a7baa009bdcf01c578265eda99885a62efe06f90",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-08T00:00:00Z"
+  }
+}

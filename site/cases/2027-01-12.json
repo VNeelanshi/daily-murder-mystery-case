@@ -1,0 +1,345 @@
+{
+  "id": "2027-01-12",
+  "number": 36,
+  "seed": 117002032520165,
+  "difficulty": {
+    "tier": "hard",
+    "score": 24,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "station",
+    "title": "The Pressure Gauge at Kestrel Station"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hector Brandt",
+        "short": "Hector",
+        "initials": "HB",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Mirela Voss",
+        "short": "Mirela",
+        "initials": "MV",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Perrin Strand",
+        "short": "Perrin",
+        "initials": "PS",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Juno Valdris",
+        "short": "Juno",
+        "initials": "JV",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Ilse Kroner",
+        "short": "Ilse",
+        "initials": "IK",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Odalys Quince",
+        "short": "Odalys",
+        "initials": "OQ",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Engine Core",
+        "icon": "⚙️"
+      },
+      {
+        "id": "r2",
+        "name": "Airlock",
+        "icon": "🚪"
+      },
+      {
+        "id": "r3",
+        "name": "Med Bay",
+        "icon": "🩺"
+      },
+      {
+        "id": "r4",
+        "name": "Hydroponics Bay",
+        "icon": "🌱"
+      },
+      {
+        "id": "r5",
+        "name": "Mess Hall",
+        "icon": "🍽️"
+      },
+      {
+        "id": "r6",
+        "name": "Observation Dome",
+        "icon": "🔭"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "07:00"
+      },
+      {
+        "id": "t2",
+        "label": "08:00"
+      },
+      {
+        "id": "t3",
+        "label": "09:00"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Pressure Gauge",
+        "icon": "⏲️"
+      },
+      {
+        "id": "i2",
+        "name": "Hull Patch Kit",
+        "icon": "🧰"
+      },
+      {
+        "id": "i3",
+        "name": "Spanner",
+        "icon": "🔧"
+      },
+      {
+        "id": "i4",
+        "name": "Data Slate",
+        "icon": "📱"
+      },
+      {
+        "id": "i5",
+        "name": "Sample Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i6",
+        "name": "Plasma Torch",
+        "icon": "🔥"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t1",
+    "item": "i1",
+    "victim": "Director Halvorsen"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the pressure gauge was in the Mess Hall at 07:00.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Pressure Gauge at Kestrel Station",
+    "intro": "Alarms stayed silent aboard Kestrel Station, but at 07:00 Director Halvorsen was found in the Mess Hall. Six crew members had been drifting between modules, each carrying something different. Quartermaster Bell, the station steward gathered their accounts. Somebody was holding the pressure gauge in the Mess Hall at 07:00. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i5",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Juno Valdris",
+      "text": "Odalys was in the same room as whoever carried the sample vial at 07:00."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i1",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Perrin Strand",
+      "text": "Ilse was in the same room as whoever carried the pressure gauge at 08:00."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s5",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hector Brandt",
+      "text": "Perrin and Ilse were in different rooms at 07:00."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r3",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Juno was not in the Med Bay at 08:00."
+    },
+    {
+      "id": "c5",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r6",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Mirela Voss",
+      "text": "Ilse was not in the Observation Dome at 09:00."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i1",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hector Brandt",
+      "text": "Ilse was in the same room as whoever carried the pressure gauge at 07:00."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Juno was not in the Mess Hall at 08:00."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s3",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Hector and Perrin were together at 07:00."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s2",
+        "i": "i1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Perrin Strand",
+      "text": "Mirela did not carry the pressure gauge."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r6",
+        "t": "t2",
+        "n": 1
+      },
+      "speaker": "npc",
+      "speaker_name": "Quartermaster Bell, the station steward",
+      "text": "Exactly 1 person were in the Observation Dome at 08:00."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ilse Kroner",
+      "text": "Hector and Odalys were together at 07:00."
+    },
+    {
+      "id": "c12",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Perrin Strand",
+      "text": "Ilse was not in the Hydroponics Bay at 08:00."
+    },
+    {
+      "id": "c13",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r2",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Odalys Quince",
+      "text": "Juno was not in the Airlock at 08:00."
+    },
+    {
+      "id": "c14",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r1",
+        "t": "t2",
+        "n": 0
+      },
+      "speaker": "npc",
+      "speaker_name": "Quartermaster Bell, the station steward",
+      "text": "No one was in the Engine Core at 08:00."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "7ed2d296bc74a054b513c07634ea98696b5067e10f5d0ace9ff241ff1692cdfb",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-12T00:00:00Z"
+  }
+}

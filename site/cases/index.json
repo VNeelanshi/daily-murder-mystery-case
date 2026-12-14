@@ -185,6 +185,36 @@
       "number": 31,
       "file": "2027-01-07.json",
       "tier": "medium"
+    },
+    {
+      "date": "2027-01-08",
+      "number": 32,
+      "file": "2027-01-08.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-09",
+      "number": 33,
+      "file": "2027-01-09.json",
+      "tier": "easy"
+    },
+    {
+      "date": "2027-01-10",
+      "number": 34,
+      "file": "2027-01-10.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-11",
+      "number": 35,
+      "file": "2027-01-11.json",
+      "tier": "medium"
+    },
+    {
+      "date": "2027-01-12",
+      "number": 36,
+      "file": "2027-01-12.json",
+      "tier": "hard"
     }
   ]
 }

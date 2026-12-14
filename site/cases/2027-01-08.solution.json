@@ -1,0 +1,34 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c1"
+    ],
+    "s3": [
+      "c3"
+    ],
+    "s4": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s5": [
+      "c10"
+    ],
+    "s6": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c6",
+      "c7",
+      "c8",
+      "c9"
+    ]
+  },
+  "reveal": "Beatrix Coyle carried the life ring into the Captain's Lounge at 11 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -1,0 +1,29 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c2",
+      "c4",
+      "c5"
+    ],
+    "s3": [
+      "c1"
+    ],
+    "s4": [
+      "c2",
+      "c4",
+      "c5"
+    ],
+    "s5": [
+      "c2",
+      "c4",
+      "c5"
+    ],
+    "s6": [
+      "c2",
+      "c4",
+      "c5"
+    ]
+  },
+  "reveal": "Hector Brandt carried the pressure gauge into the Observation Dome at 10:00. Everyone else’s shift put them in a different module, or holding something else."
+}

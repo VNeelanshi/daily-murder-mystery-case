@@ -1,0 +1,29 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c3"
+    ],
+    "s3": [
+      "c2"
+    ],
+    "s4": [
+      "c8",
+      "c10"
+    ],
+    "s5": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c7",
+      "c8",
+      "c10"
+    ],
+    "s6": [
+      "c7",
+      "c8"
+    ]
+  },
+  "reveal": "Mirela Voss carried the plasma torch into the Laboratory at 08:00. Everyone else’s shift put them in a different module, or holding something else."
+}

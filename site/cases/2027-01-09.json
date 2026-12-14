@@ -1,0 +1,241 @@
+{
+  "id": "2027-01-09",
+  "number": 33,
+  "seed": 205938510411853,
+  "difficulty": {
+    "tier": "easy",
+    "score": 10,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "station",
+    "title": "The Pressure Gauge at Vesper Platform"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hector Brandt",
+        "short": "Hector",
+        "initials": "HB",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Ilse Kroner",
+        "short": "Ilse",
+        "initials": "IK",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Perrin Strand",
+        "short": "Perrin",
+        "initials": "PS",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Mirela Voss",
+        "short": "Mirela",
+        "initials": "MV",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Odalys Quince",
+        "short": "Odalys",
+        "initials": "OQ",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Tavish Orlin",
+        "short": "Tavish",
+        "initials": "TO",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Command Deck",
+        "icon": "🛰️"
+      },
+      {
+        "id": "r2",
+        "name": "Airlock",
+        "icon": "🚪"
+      },
+      {
+        "id": "r3",
+        "name": "Mess Hall",
+        "icon": "🍽️"
+      },
+      {
+        "id": "r4",
+        "name": "Med Bay",
+        "icon": "🩺"
+      },
+      {
+        "id": "r5",
+        "name": "Observation Dome",
+        "icon": "🔭"
+      },
+      {
+        "id": "r6",
+        "name": "Hydroponics Bay",
+        "icon": "🌱"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "08:00"
+      },
+      {
+        "id": "t2",
+        "label": "09:00"
+      },
+      {
+        "id": "t3",
+        "label": "10:00"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Oxygen Canister",
+        "icon": "🫧"
+      },
+      {
+        "id": "i2",
+        "name": "Sample Vial",
+        "icon": "🧪"
+      },
+      {
+        "id": "i3",
+        "name": "Spanner",
+        "icon": "🔧"
+      },
+      {
+        "id": "i4",
+        "name": "Hull Patch Kit",
+        "icon": "🧰"
+      },
+      {
+        "id": "i5",
+        "name": "Pressure Gauge",
+        "icon": "⏲️"
+      },
+      {
+        "id": "i6",
+        "name": "Data Slate",
+        "icon": "📱"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t3",
+    "item": "i5",
+    "victim": "Director Halvorsen"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the pressure gauge was in the Observation Dome at 10:00.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Pressure Gauge at Vesper Platform",
+    "intro": "Alarms stayed silent aboard Vesper Platform, but at 10:00 Director Halvorsen was found in the Observation Dome. Six crew members had been drifting between modules, each carrying something different. Archivist Perl, who logs every door gathered their accounts. Somebody was holding the pressure gauge in the Observation Dome at 10:00. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s3",
+        "i": "i5"
+      },
+      "speaker": "s6",
+      "speaker_name": "Tavish Orlin",
+      "text": "Perrin did not carry the pressure gauge."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Ilse Kroner",
+      "text": "Hector was in the same room as whoever carried the pressure gauge at 10:00."
+    },
+    {
+      "id": "c3",
+      "role": "herring",
+      "type": "COUNT",
+      "args": {
+        "r": "r4",
+        "t": "t1",
+        "n": 2
+      },
+      "speaker": "npc",
+      "speaker_name": "Archivist Perl, who logs every door",
+      "text": "Exactly 2 people were in the Med Bay at 08:00."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r5",
+        "t": "t3",
+        "n": 2
+      },
+      "speaker": "npc",
+      "speaker_name": "Archivist Perl, who logs every door",
+      "text": "Exactly 2 people were in the Observation Dome at 10:00."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s3",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Ilse Kroner",
+      "text": "Perrin was in the same room as whoever carried the pressure gauge at 10:00."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s4",
+        "r": "r4",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hector Brandt",
+      "text": "Mirela was not in the Med Bay at 08:00."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-09T00:00:00Z"
+  }
+}
