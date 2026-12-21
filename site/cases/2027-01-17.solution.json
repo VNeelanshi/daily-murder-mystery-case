@@ -1,0 +1,27 @@
+{
+  "culprit": "s6",
+  "eliminations": {
+    "s1": [
+      "c7",
+      "c9"
+    ],
+    "s2": [
+      "c4",
+      "c7"
+    ],
+    "s3": [
+      "c2",
+      "c4",
+      "c7"
+    ],
+    "s4": [
+      "c3",
+      "c7",
+      "c9"
+    ],
+    "s5": [
+      "c1"
+    ]
+  },
+  "reveal": "Matilda Hargrove carried the oven peel into the Loading Dock at 8 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

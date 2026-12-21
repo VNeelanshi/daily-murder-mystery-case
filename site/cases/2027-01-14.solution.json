@@ -1,0 +1,25 @@
+{
+  "culprit": "s2",
+  "eliminations": {
+    "s1": [
+      "c9",
+      "c11"
+    ],
+    "s3": [
+      "c10"
+    ],
+    "s4": [
+      "c1",
+      "c3"
+    ],
+    "s5": [
+      "c6"
+    ],
+    "s6": [
+      "c3",
+      "c7",
+      "c8"
+    ]
+  },
+  "reveal": "Rupert Nash carried the flare gun into the Casino at 8 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

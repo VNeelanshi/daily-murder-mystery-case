@@ -1,0 +1,26 @@
+{
+  "culprit": "s1",
+  "eliminations": {
+    "s2": [
+      "c7"
+    ],
+    "s3": [
+      "c8"
+    ],
+    "s4": [
+      "c2",
+      "c4",
+      "c6"
+    ],
+    "s5": [
+      "c2",
+      "c5",
+      "c6"
+    ],
+    "s6": [
+      "c3",
+      "c6"
+    ]
+  },
+  "reveal": "Imogen Vale carried the brass telescope into the Cargo Hold at 10 PM. Everyone else’s evening put them in a different room, or holding something else."
+}

@@ -1,0 +1,279 @@
+{
+  "id": "2027-01-18",
+  "number": 42,
+  "seed": 120356674987612,
+  "difficulty": {
+    "tier": "easy",
+    "score": 13,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Flare Gun at Seabright Aurora"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Beatrix Coyle",
+        "short": "Beatrix",
+        "initials": "BC",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Anselm Rudd",
+        "short": "Anselm",
+        "initials": "AR",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Seraphina Dole",
+        "short": "Seraphina",
+        "initials": "SD",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r2",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      },
+      {
+        "id": "r3",
+        "name": "Promenade Deck",
+        "icon": "🌊"
+      },
+      {
+        "id": "r4",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r5",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r6",
+        "name": "Cargo Hold",
+        "icon": "📦"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      },
+      {
+        "id": "i2",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i3",
+        "name": "Signal Lamp",
+        "icon": "🔦"
+      },
+      {
+        "id": "i4",
+        "name": "Cargo Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i5",
+        "name": "Anchor Chain",
+        "icon": "⛓️"
+      },
+      {
+        "id": "i6",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r6",
+    "time": "t2",
+    "item": "i6",
+    "victim": "Commodore Brandeis"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the flare gun was in the Cargo Hold at 9 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Flare Gun at Seabright Aurora",
+    "intro": "A hush fell over the Seabright Aurora at 9 PM, when Commodore Brandeis was discovered in the Cargo Hold. Six passengers had been moving about the ship, each carrying something different. Steward Mabry, who ran the evening service noted down what everyone told them. Somebody was holding the flare gun in the Cargo Hold at 9 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s4",
+        "i": "i6",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Lysander was in the same room as whoever carried the flare gun at 10 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Anselm Rudd",
+      "text": "Beatrix and Lysander were in different rooms at 10 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Anselm and Imogen were in different rooms at 10 PM."
+    },
+    {
+      "id": "c4",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r3",
+        "t": "t2"
+      },
+      "speaker": "s5",
+      "speaker_name": "Ferris Holloway",
+      "text": "Anselm was not in the Promenade Deck at 9 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s2",
+        "i": "i6",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Anselm was in the same room as whoever carried the flare gun at 10 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i4"
+      },
+      "speaker": "s6",
+      "speaker_name": "Imogen Vale",
+      "text": "Lysander carried the cargo hook."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "CARRIES",
+      "args": {
+        "s": "s5",
+        "i": "i1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Seraphina Dole",
+      "text": "Ferris carried the boat hook."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s4",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Seraphina and Lysander were in different rooms at 10 PM."
+    },
+    {
+      "id": "c9",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s3",
+        "r": "r2",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Anselm Rudd",
+      "text": "Seraphina was not in the Observation Deck at 9 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "601ec0b85b17096436304ea5a7baa009bdcf01c578265eda99885a62efe06f90",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-18T00:00:00Z"
+  }
+}

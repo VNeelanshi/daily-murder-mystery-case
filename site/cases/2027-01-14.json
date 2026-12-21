@@ -1,0 +1,306 @@
+{
+  "id": "2027-01-14",
+  "number": 38,
+  "seed": 9986866063349,
+  "difficulty": {
+    "tier": "medium",
+    "score": 16,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Flare Gun at Halcyon Drift"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Anselm Rudd",
+        "short": "Anselm",
+        "initials": "AR",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Beatrix Coyle",
+        "short": "Beatrix",
+        "initials": "BC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Galley",
+        "icon": "🍲"
+      },
+      {
+        "id": "r2",
+        "name": "Promenade Deck",
+        "icon": "🌊"
+      },
+      {
+        "id": "r3",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r4",
+        "name": "Casino",
+        "icon": "🎰"
+      },
+      {
+        "id": "r5",
+        "name": "Captain's Lounge",
+        "icon": "🥂"
+      },
+      {
+        "id": "r6",
+        "name": "Bridge",
+        "icon": "🧭"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "7 PM"
+      },
+      {
+        "id": "t2",
+        "label": "8 PM"
+      },
+      {
+        "id": "t3",
+        "label": "9 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Cargo Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i2",
+        "name": "Life Ring",
+        "icon": "🛟"
+      },
+      {
+        "id": "i3",
+        "name": "Deck Mallet",
+        "icon": "🔨"
+      },
+      {
+        "id": "i4",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i5",
+        "name": "Flare Gun",
+        "icon": "🎆"
+      },
+      {
+        "id": "i6",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r4",
+    "time": "t2",
+    "item": "i5",
+    "victim": "Captain Orrin Pell"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the flare gun was in the Casino at 8 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Flare Gun at Halcyon Drift",
+    "intro": "A hush fell over the Halcyon Drift at 8 PM, when Captain Orrin Pell was discovered in the Casino. Six passengers had been moving about the ship, each carrying something different. Purser Odell, at the front desk noted down what everyone told them. Somebody was holding the flare gun in the Casino at 8 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s4",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Imogen Vale",
+      "text": "Rupert and Lysander were in different rooms at 9 PM."
+    },
+    {
+      "id": "c2",
+      "role": "herring",
+      "type": "APART",
+      "args": {
+        "s1": "s3",
+        "s2": "s5",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Rupert Nash",
+      "text": "Ferris and Beatrix were in different rooms at 8 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s2",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s1",
+      "speaker_name": "Anselm Rudd",
+      "text": "Rupert was in the same room as whoever carried the flare gun at 9 PM."
+    },
+    {
+      "id": "c4",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Anselm Rudd",
+      "text": "Rupert was not in the Captain's Lounge at 8 PM."
+    },
+    {
+      "id": "c5",
+      "role": "herring",
+      "type": "NOT_CARRIES",
+      "args": {
+        "s": "s4",
+        "i": "i5"
+      },
+      "speaker": "s5",
+      "speaker_name": "Beatrix Coyle",
+      "text": "Lysander did not carry the flare gun."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s5",
+        "r": "r2",
+        "t": "t2"
+      },
+      "speaker": "s6",
+      "speaker_name": "Imogen Vale",
+      "text": "Beatrix was in the Promenade Deck at 8 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "COUNT",
+      "args": {
+        "r": "r6",
+        "t": "t3",
+        "n": 1
+      },
+      "speaker": "npc",
+      "speaker_name": "Purser Odell, at the front desk",
+      "text": "Exactly 1 person were in the Bridge at 9 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s6",
+        "r": "r6",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Rupert Nash",
+      "text": "Imogen was in the Bridge at 9 PM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s5",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Rupert Nash",
+      "text": "Beatrix was in the same room as whoever carried the flare gun at 9 PM."
+    },
+    {
+      "id": "c10",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Lysander Pryce",
+      "text": "Ferris was in the Captain's Lounge at 8 PM."
+    },
+    {
+      "id": "c11",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s5",
+        "t": "t3"
+      },
+      "speaker": "s2",
+      "speaker_name": "Rupert Nash",
+      "text": "Anselm and Beatrix were in different rooms at 9 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "601ec0b85b17096436304ea5a7baa009bdcf01c578265eda99885a62efe06f90",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-14T00:00:00Z"
+  }
+}

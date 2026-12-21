@@ -1,0 +1,34 @@
+{
+  "culprit": "s5",
+  "eliminations": {
+    "s1": [
+      "c4"
+    ],
+    "s2": [
+      "c3",
+      "c5"
+    ],
+    "s3": [
+      "c1",
+      "c2",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s4": [
+      "c1",
+      "c2",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "s6": [
+      "c1",
+      "c2",
+      "c6",
+      "c7",
+      "c8"
+    ]
+  },
+  "reveal": "Felix Marchetti carried the marzipan mallet into the Front Counter at 5 AM. Everyone else’s morning put them in a different room, or holding something else."
+}

@@ -1,0 +1,281 @@
+{
+  "id": "2027-01-17",
+  "number": 41,
+  "seed": 197270247266893,
+  "difficulty": {
+    "tier": "easy",
+    "score": 14,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "bakery",
+    "title": "The Oven Peel at Marigold Lane Bakery"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Hugo Lindqvist",
+        "short": "Hugo",
+        "initials": "HL",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Oswin Tully",
+        "short": "Oswin",
+        "initials": "OT",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Clementine Ashby",
+        "short": "Clementine",
+        "initials": "CA",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Rosalind Pike",
+        "short": "Rosalind",
+        "initials": "RP",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Nadia Corbin",
+        "short": "Nadia",
+        "initials": "NC",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Matilda Hargrove",
+        "short": "Matilda",
+        "initials": "MH",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Back Office",
+        "icon": "🗂️"
+      },
+      {
+        "id": "r2",
+        "name": "Flour Loft",
+        "icon": "🌾"
+      },
+      {
+        "id": "r3",
+        "name": "Cafe Corner",
+        "icon": "☕"
+      },
+      {
+        "id": "r4",
+        "name": "Pastry Station",
+        "icon": "🥐"
+      },
+      {
+        "id": "r5",
+        "name": "Loading Dock",
+        "icon": "🚚"
+      },
+      {
+        "id": "r6",
+        "name": "Proving Room",
+        "icon": "🍞"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "6 AM"
+      },
+      {
+        "id": "t2",
+        "label": "7 AM"
+      },
+      {
+        "id": "t3",
+        "label": "8 AM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Piping Bag",
+        "icon": "🎂"
+      },
+      {
+        "id": "i2",
+        "name": "Oven Peel",
+        "icon": "🍕"
+      },
+      {
+        "id": "i3",
+        "name": "Dough Hook",
+        "icon": "🪝"
+      },
+      {
+        "id": "i4",
+        "name": "Whisk",
+        "icon": "🥄"
+      },
+      {
+        "id": "i5",
+        "name": "Rolling Pin",
+        "icon": "🪵"
+      },
+      {
+        "id": "i6",
+        "name": "Marzipan Mallet",
+        "icon": "🔨"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t3",
+    "item": "i2",
+    "victim": "Madame Ottoline Fry"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the oven peel was in the Loading Dock at 8 AM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Oven Peel at Marigold Lane Bakery",
+    "intro": "The ovens at Marigold Lane Bakery were warming up when Madame Ottoline Fry was found in the Loading Dock at 8 AM. Six staff had been darting about before dawn, each carrying something different. Mr. Bascombe, the first customer of the day listened to everyone. Somebody was holding the oven peel in the Loading Dock at 8 AM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s5",
+        "r": "r6",
+        "t": "t3"
+      },
+      "speaker": "s3",
+      "speaker_name": "Clementine Ashby",
+      "text": "Nadia was in the Proving Room at 8 AM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s2",
+        "s2": "s3",
+        "t": "t1"
+      },
+      "speaker": "s4",
+      "speaker_name": "Rosalind Pike",
+      "text": "Oswin and Clementine were together at 6 AM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "TOGETHER",
+      "args": {
+        "s1": "s1",
+        "s2": "s4",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Oswin Tully",
+      "text": "Hugo and Rosalind were together at 6 AM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s2",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s1",
+      "speaker_name": "Hugo Lindqvist",
+      "text": "Oswin and Matilda were in different rooms at 6 AM."
+    },
+    {
+      "id": "c5",
+      "role": "herring",
+      "type": "AT",
+      "args": {
+        "s": "s2",
+        "r": "r2",
+        "t": "t1"
+      },
+      "speaker": "s6",
+      "speaker_name": "Matilda Hargrove",
+      "text": "Oswin was in the Flour Loft at 6 AM."
+    },
+    {
+      "id": "c6",
+      "role": "herring",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i5",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Nadia Corbin",
+      "text": "Hugo was in the same room as whoever carried the rolling pin at 8 AM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s6",
+        "i": "i2",
+        "t": "t1"
+      },
+      "speaker": "s3",
+      "speaker_name": "Clementine Ashby",
+      "text": "Matilda was in the same room as whoever carried the oven peel at 6 AM."
+    },
+    {
+      "id": "c8",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s2",
+        "r": "r3",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Clementine Ashby",
+      "text": "Oswin was not in the Cafe Corner at 7 AM."
+    },
+    {
+      "id": "c9",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s6",
+        "t": "t1"
+      },
+      "speaker": "s2",
+      "speaker_name": "Oswin Tully",
+      "text": "Hugo and Matilda were in different rooms at 6 AM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "e1ad5b61fbb75cb27a6ec1ee64e26a83b1b1b2632888abb42e061d7b82bc2b49",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-17T00:00:00Z"
+  }
+}

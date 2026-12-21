@@ -1,0 +1,268 @@
+{
+  "id": "2027-01-16",
+  "number": 40,
+  "seed": 118738648623798,
+  "difficulty": {
+    "tier": "medium",
+    "score": 15,
+    "method": "provisional"
+  },
+  "setting": {
+    "theme": "cruise",
+    "title": "The Brass Telescope at Halcyon Drift"
+  },
+  "entities": {
+    "suspects": [
+      {
+        "id": "s1",
+        "name": "Imogen Vale",
+        "short": "Imogen",
+        "initials": "IV",
+        "hue": 12
+      },
+      {
+        "id": "s2",
+        "name": "Lysander Pryce",
+        "short": "Lysander",
+        "initials": "LP",
+        "hue": 48
+      },
+      {
+        "id": "s3",
+        "name": "Calla Brightwater",
+        "short": "Calla",
+        "initials": "CB",
+        "hue": 150
+      },
+      {
+        "id": "s4",
+        "name": "Ferris Holloway",
+        "short": "Ferris",
+        "initials": "FH",
+        "hue": 200
+      },
+      {
+        "id": "s5",
+        "name": "Anselm Rudd",
+        "short": "Anselm",
+        "initials": "AR",
+        "hue": 275
+      },
+      {
+        "id": "s6",
+        "name": "Rupert Nash",
+        "short": "Rupert",
+        "initials": "RN",
+        "hue": 330
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Bridge",
+        "icon": "🧭"
+      },
+      {
+        "id": "r2",
+        "name": "Observation Deck",
+        "icon": "🔭"
+      },
+      {
+        "id": "r3",
+        "name": "Promenade Deck",
+        "icon": "🌊"
+      },
+      {
+        "id": "r4",
+        "name": "Cabin Corridor",
+        "icon": "🚪"
+      },
+      {
+        "id": "r5",
+        "name": "Cargo Hold",
+        "icon": "📦"
+      },
+      {
+        "id": "r6",
+        "name": "Galley",
+        "icon": "🍲"
+      }
+    ],
+    "times": [
+      {
+        "id": "t1",
+        "label": "8 PM"
+      },
+      {
+        "id": "t2",
+        "label": "9 PM"
+      },
+      {
+        "id": "t3",
+        "label": "10 PM"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "name": "Signal Lamp",
+        "icon": "🔦"
+      },
+      {
+        "id": "i2",
+        "name": "Anchor Chain",
+        "icon": "⛓️"
+      },
+      {
+        "id": "i3",
+        "name": "Brass Telescope",
+        "icon": "🔭"
+      },
+      {
+        "id": "i4",
+        "name": "Boat Hook",
+        "icon": "⚓"
+      },
+      {
+        "id": "i5",
+        "name": "Life Ring",
+        "icon": "🛟"
+      },
+      {
+        "id": "i6",
+        "name": "Deck Mallet",
+        "icon": "🔨"
+      }
+    ]
+  },
+  "crime": {
+    "room": "r5",
+    "time": "t3",
+    "item": "i3",
+    "victim": "Commodore Brandeis"
+  },
+  "rules": [
+    "Each guest carried exactly one item, and no two guests carried the same one.",
+    "At each hour, each guest was in exactly one room. Rooms can hold several guests.",
+    "Whoever carried the brass telescope was in the Cargo Hold at 10 PM.",
+    "Everyone’s testimony is true."
+  ],
+  "story": {
+    "title": "The Brass Telescope at Halcyon Drift",
+    "intro": "A hush fell over the Halcyon Drift at 10 PM, when Commodore Brandeis was discovered in the Cargo Hold. Six passengers had been moving about the ship, each carrying something different. Purser Odell, at the front desk noted down what everyone told them. Somebody was holding the brass telescope in the Cargo Hold at 10 PM. Work out who."
+  },
+  "clues": [
+    {
+      "id": "c1",
+      "role": "herring",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s6",
+        "r": "r5",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Ferris Holloway",
+      "text": "Rupert was not in the Cargo Hold at 9 PM."
+    },
+    {
+      "id": "c2",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s1",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Calla Brightwater",
+      "text": "Imogen was in the Cabin Corridor at 9 PM."
+    },
+    {
+      "id": "c3",
+      "role": "core",
+      "type": "APART",
+      "args": {
+        "s1": "s1",
+        "s2": "s6",
+        "t": "t2"
+      },
+      "speaker": "s2",
+      "speaker_name": "Lysander Pryce",
+      "text": "Imogen and Rupert were in different rooms at 9 PM."
+    },
+    {
+      "id": "c4",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s4",
+        "r": "r1",
+        "t": "t2"
+      },
+      "speaker": "s1",
+      "speaker_name": "Imogen Vale",
+      "text": "Ferris was in the Bridge at 9 PM."
+    },
+    {
+      "id": "c5",
+      "role": "core",
+      "type": "NOT_AT",
+      "args": {
+        "s": "s5",
+        "r": "r4",
+        "t": "t2"
+      },
+      "speaker": "s3",
+      "speaker_name": "Calla Brightwater",
+      "text": "Anselm was not in the Cabin Corridor at 9 PM."
+    },
+    {
+      "id": "c6",
+      "role": "core",
+      "type": "WITH_CARRIER",
+      "args": {
+        "s": "s1",
+        "i": "i3",
+        "t": "t2"
+      },
+      "speaker": "s4",
+      "speaker_name": "Ferris Holloway",
+      "text": "Imogen was in the same room as whoever carried the brass telescope at 9 PM."
+    },
+    {
+      "id": "c7",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s2",
+        "r": "r2",
+        "t": "t3"
+      },
+      "speaker": "s5",
+      "speaker_name": "Anselm Rudd",
+      "text": "Lysander was in the Observation Deck at 10 PM."
+    },
+    {
+      "id": "c8",
+      "role": "core",
+      "type": "AT",
+      "args": {
+        "s": "s3",
+        "r": "r2",
+        "t": "t3"
+      },
+      "speaker": "s6",
+      "speaker_name": "Rupert Nash",
+      "text": "Calla was in the Observation Deck at 10 PM."
+    }
+  ],
+  "answer_salt": "daily-case-v1",
+  "answer_hash": "8e1395065123d1c4e71e441a994ad9dc83b794299a6dd58d296481f9568050d3",
+  "meta": {
+    "story_source": "template",
+    "story_attempts": 0,
+    "model": null,
+    "generated_at": "2027-01-16T00:00:00Z"
+  }
+}
